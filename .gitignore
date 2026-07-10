@@ -1,0 +1,37 @@
+# Python Caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+ENV/
+env/
+
+# C and Compiled binaries
+*.o
+*.obj
+*.out
+a.out
+*.app
+/en/Practical Development and Classical Computing/Computer Languages/Hello_World
+/Desenvolupament Pràctic i Computació Clàssica/Els llenguatges dels ordinadors/Hello_World
+/en/Quantum Computing and Simulations/Brute Force Calculation: Classical vs Quantum Computers/brute_force
+/Computació Quàntica i Simulacions/Càlcul força bruta: Ordinadors clàssics vs. Ordinadors quàntics/força_bruta
+
+# LaTeX build artifacts (if compiled locally)
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+*.synctex.gz
+*.toc
+*.pdf.tmp
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Flask
+instance/
+.webassets-cache

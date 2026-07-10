@@ -1,0 +1,106 @@
+<!--
+==============================================================================
+Copyright (c) 2026 Raúl Salas Sahuquillo. All Rights Reserved.
+Distributed under the terms of the Raúl Private License v1.1 (RPL-v1.1).
+
+This software and associated files are part of an external research project.
+Inspection, review, and educational use are permitted. Commercial use,
+independent modifications, or external forks are strictly prohibited without
+prior discussion and explicit written consent from the Copyright Holder.
+
+Contributions must be submitted via Pull Requests to the original repository.
+For full terms and conditions, see the LICENSE file in the project root.
+==============================================================================
+-->
+
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='assets/logo.png') }}">
+    <title>Web SIMON</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <h1>Màquina del Simon - Raúl Salas Sahuquillo</h1>
+
+    <div class="contingut">
+
+        <div class="caixa">
+            <h2>Càmera</h2>
+            <img id="video" src="/video_feed" width="640" height="480" alt="Vídeo">
+        </div>
+
+        <div class="caixa">
+            <h2>Últim color</h2>
+            <p id="ultim">Encara cap</p>
+
+            <h2>Seqüència</h2>
+            <p id="sequencia">Esperant...</p>
+
+            <button onclick="actuar()">Actuar (moure el braç)</button>
+            <button onclick="reiniciar()">Reiniciar seqüència</button>
+        </div>
+
+    </div>
+
+    <script>
+        // Com s'escriu cada color a la pantalla i la seva classe de color
+        var NOMS = {
+            "Vermell": "VERMELL",
+            "Groc": "GROC",
+            "Blau": "BLAU",
+            "Verd": "VERD"
+        };
+
+        // Retorna la paraula del color pintada amb el seu color
+        function paraula(color) {
+            return '<span class="' + color.toLowerCase() + '">' + NOMS[color] + '</span>';
+        }
+
+        // Pregunta al servidor com va el joc i ho mostra
+        function actualitzar() {
+            fetch('/get_estat')
+                .then(function (r) { return r.json(); })
+                .then(function (dades) {
+                    // Últim color
+                    if (dades.ultim) {
+                        document.getElementById('ultim').innerHTML = paraula(dades.ultim);
+                    } else {
+                        document.getElementById('ultim').textContent = 'Encara cap';
+                    }
+
+                    // Seqüència (paraules separades)
+                    if (dades.sequencia.length === 0) {
+                        document.getElementById('sequencia').textContent = 'Esperant...';
+                    } else {
+                        var paraules = [];
+                        for (var i = 0; i < dades.sequencia.length; i++) {
+                            paraules.push(paraula(dades.sequencia[i]));
+                        }
+                        document.getElementById('sequencia').innerHTML = paraules.join(' &middot; ');
+                    }
+                });
+        }
+
+        // Botó Actuar
+        function actuar() {
+            fetch('/actuar', { method: 'POST' });
+        }
+
+        // Botó Reiniciar
+        function reiniciar() {
+            fetch('/reset_patro', { method: 'POST' });
+        }
+
+        // Mira l'estat cada poc temps
+        actualitzar();
+        setInterval(actualitzar, 200);
+    </script>
+    <footer class="peu-pagina">
+        &copy; Raúl Salas Sahuquillo
+    </footer>
+</body>
+</html>

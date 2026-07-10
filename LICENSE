@@ -1,0 +1,76 @@
+Raúl Private License v1.1 (RPL-v1.1)
+Version 1.1, July 2026
+Copyright (c) 2026 Raúl Salas Sahuquillo. All Rights Reserved.
+
+TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+1. PREAMBLE AND CONTEXT
+   This software, including all source code, documentation, and associated 
+   files (collectively referred to as the "Software"), is developed and 
+   distributed as an integral component of a broader, external research 
+   project or body of work. The Software is made publicly accessible strictly 
+   to comply with the transparency, disclosure, and open-access mandates 
+   governing the overarching project to which it is linked. 
+
+2. INTELLECTUAL PROPERTY AND OWNERSHIP
+   Nothing in this License shall be construed as a transfer, assignment, or 
+   relinquishment of intellectual property rights, titles, or interests in 
+   the Software. All rights, including copyrights, patents, and trade secrets 
+   related to the original codebase, remain the exclusive property of the 
+   Copyright Holder.
+
+3. PERMITTED PUBLIC ACCESS AND INSPECTION
+   Permission is hereby granted, free of charge, to any person obtaining a 
+   copy of this Software, to access, clone, download, and review the source 
+   code solely for informational, evaluative, peer-review, or educational 
+   purposes directly related to the context of the wider project.
+
+4. RESTRICTIONS ON DERIVATIVE WORKS, CLONING, AND INDEPENDENT USE
+   Any individual, entity, or organization wishing to utilize, adapt, fork, 
+   clone, or build upon this Software for their own independent purposes, 
+   proprietary projects, or distinct applications may do so subject to the 
+   following strict and non-negotiable conditions:   
+
+   a) Maintenance of License: Any derivative work, fork, partial 
+      implementation, or copy of this Software must retain this exact 
+      license ("Raúl Private License v1.1") in its entirety, including 
+      the copyright notice, without any modification to its terms.         
+
+   b) Downstream Binding: All subsequent users, contributors, or 
+      distributors of the derivative software shall remain bound by these 
+      identical terms and conditions in perpetuity.         
+
+   c) Attribution: Prominent notice must be placed in any altered files 
+      stating that the code has been modified and originates from the 
+      original Software.
+
+5. CONTRIBUTIONS AND PULL REQUESTS
+   Any contributions, bug fixes, features, or modifications intended to be 
+   merged back into the official development lifecycle of the Software may 
+   only be submitted via Pull Requests directed exclusively to the original, 
+   official repository hosted by the Copyright Holder. Contributors grant 
+   the Copyright Holder a perpetual, irrevocable, worldwide, royalty-free 
+   license to use, modify, and distribute such contributions under these 
+   same terms.
+
+6. RESTRICTIONS ON COMMERCIAL EXPLOITATION AND MODIFICATIONS
+   The Software, including any modifications, derivatives, or forks thereof, 
+   may not be used, sublicensed, or redistributed for direct commercial 
+   advantage or private financial gain unless the prospective commercial 
+   user has entered into prior discussions with, and obtained the express, 
+   prior written consent of, the Copyright Holder.
+
+7. DISCLAIMER OF WARRANTY
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS 
+   OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF 
+   MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT. 
+   IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY 
+   CLAIM, DAMAGES, OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, 
+   TORT, OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE 
+   SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+8. TERMINATION
+   Any use, cloning, or distribution of the Software that does not comply 
+   with the terms and conditions of this License automatically terminates 
+   your rights under it and constitutes an infringement of the Copyright 
+   Holder's intellectual property.

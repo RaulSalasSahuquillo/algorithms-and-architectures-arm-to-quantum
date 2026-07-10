@@ -1,0 +1,89 @@
+%==============================================================================
+%Copyright (c) 2026 Raúl Salas Sahuquillo. All Rights Reserved.
+%Distributed under the terms of the Raúl Private License v1.1 (RPL-v1.1).
+%
+%This software and associated files are part of an external research project.
+%Inspection, review, and educational use are permitted. Commercial use,
+%independent modifications, or external forks are strictly prohibited without
+%prior discussion and explicit written consent from the Copyright Holder.
+%
+%Contributions must be submitted via Pull Requests to the original repository.
+%For full terms and conditions, see the LICENSE file in the project root.
+%==============================================================================
+
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{geometry}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage{booktabs}
+
+\geometry{
+    top=2.5cm,
+    bottom=2.5cm,
+    left=3cm,
+    right=3cm
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\begin{document}
+% Title
+\begin{center}
+    \textbf{\large CALCULATION EXAMPLE: PROBABILITY DENSITY IN THE HYDROGEN ATOM}
+\end{center}
+\vspace{0.5cm}
+% Data
+\textbf{DATA}
+\begin{itemize}[leftmargin=1.5cm, label={--}]
+    \item Hydrogen Atom
+    \item $Z = 1$ proton
+    \item $a_0 = 52.9\ \text{pm} = 0.529\ \text{\AA} = 5.29 \cdot 10^{-11}\ \text{m}$
+    \item $e \approx 2.71828$
+    \item $r = a_0$
+\end{itemize}
+\vspace{0.5cm}
+% Points (x, y, z)
+\textbf{POINTS} $(x, y, z)$
+\vspace{0.2cm}
+\hspace{1.5cm}$\left.
+\begin{aligned}
+    &\bullet\ (a_0,\ 0,\ 0) \\[4pt]
+    &\bullet\ (0,\ a_0,\ 0) \\[4pt]
+    &\bullet\ (0,\ 0,\ a_0) \\[4pt]
+    &\bullet\ \left(\dfrac{a_0}{\sqrt{3}},\ \dfrac{a_0}{\sqrt{3}},\ \dfrac{a_0}{\sqrt{3}}\right)
+\end{aligned}
+\right\} \, r = \sqrt{x^2 + y^2 + z^2} = a_0$
+\vspace{0.8cm}
+% Calculations
+\textbf{CALCULATIONS}
+\vspace{0.09cm}
+\begin{center}
+\[
+    \psi_{1s} = \frac{1}{\sqrt{\pi}} \left(\frac{Z}{a_0}\right)^{\!\!3/2}
+                e^{-\,Zr/a_0}
+\]
+\[
+    \psi_{1s} = \frac{1}{\sqrt{3.14}} \left(\frac{1}{5.29 \cdot 10^{-11}}\right)^{\!\!3/2}
+                e^{-\,\dfrac{1\,\cdot\,5.29 \cdot 10^{-11}}{5.29 \cdot 10^{-11}}}
+\]
+\vspace{0.1cm}
+\fbox{$\psi_{1s} = 5.3944418778 \cdot 10^{14}\ \text{m}^{-3/2}$}
+\vspace{0.1cm}
+$\uparrow$ \textit{probability amplitude}
+\end{center}
+\vspace{0.4cm}
+\begin{center}
+\[
+    P(a_0) = |\Psi|^2 = \left|5.3944418778 \cdot 10^{14}\ \text{m}^{-3/2}\right|^2
+\]
+\vspace{0.15cm}
+\fbox{$P(a_0) = 2.910007762 \cdot 10^{29}\ \text{m}^{-3}$}
+\vspace{0.2cm}
+$\uparrow$ \textit{probability density}
+\end{center}
+\end{document}

@@ -1,0 +1,66 @@
+<!--
+=============================================================================
+Copyright (c) 2026 Raúl Salas Sahuquillo. All Rights Reserved.
+Distributed under the terms of the Raúl Private License v1.1 (RPL-v1.1).
+
+This software and associated files are part of an external research project.
+Inspection, review, and educational use are permitted. Commercial use,
+independent modifications, or external forks are strictly prohibited without
+prior discussion and explicit written consent from the Copyright Holder.
+
+Contributions must be submitted via Pull Requests to the original repository.
+For full terms and conditions, see the LICENSE file in the project root.
+=============================================================================
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>APA Citation Generator</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <main class="container">
+        <header class="header">
+            <h1><span class="gradient-text">APA</span> Citation Generator</h1>
+            <p>Enter your URLs and obtain the webography formatted automatically.</p>
+        </header>
+
+        <section class="glass-card input-section">
+            <label for="urlInput">List of URLs (one per line)</label>
+            <textarea id="urlInput"
+                placeholder="https://example.com/article...&#10;https://another-web.com/entry..."></textarea>
+            <div class="actions">
+                <button id="generateBtn" class="btn primary">
+                    <span class="btn-text">Generate Citations</span>
+                    <span class="loader" style="display: none;"></span>
+                </button>
+            </div>
+        </section>
+
+        <section class="glass-card output-section hidden" id="outputSection">
+            <div class="section-header">
+                <h2>Results</h2>
+                <button id="copyBtn" class="btn secondary sm">Copy Markdown</button>
+            </div>
+            <div id="results" class="results-container"></div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

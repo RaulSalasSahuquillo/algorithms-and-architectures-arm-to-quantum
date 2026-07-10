@@ -1,0 +1,14 @@
+# Flask Web Applications
+Flask>=3.0.0
+opencv-python>=4.8.0
+numpy>=1.24.0
+
+# Raspberry Pi Hardware Integration (typically preinstalled on Raspberry Pi OS)
+# Note: These are required to deploy and control physical hardware (servos, buttons, camera).
+# RPi.GPIO
+# adafruit-circuitpython-servokit
+
+# Quantum Computing and Simulations
+qiskit>=1.0.0
+qiskit-ibm-runtime>=0.20.0
+cirq>=1.0.0

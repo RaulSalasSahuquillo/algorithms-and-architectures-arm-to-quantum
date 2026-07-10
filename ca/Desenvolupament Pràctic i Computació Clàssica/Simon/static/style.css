@@ -1,0 +1,85 @@
+/* ==============================================================================
+ * Copyright (c) 2026 Raúl Salas Sahuquillo. All Rights Reserved.
+ * Distributed under the terms of the Raúl Private License v1.1 (RPL-v1.1).
+ *
+ * This software and associated files are part of an external research project.
+ * Inspection, review, and educational use are permitted. Commercial use,
+ * independent modifications, or external forks are strictly prohibited without
+ * prior discussion and explicit written consent from the Copyright Holder.
+ *
+ * Contributions must be submitted via Pull Requests to the original repository.
+ * For full terms and conditions, see the LICENSE file in the project root.
+ * ============================================================================== */
+
+/* Estils senzills per al Simon */
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f0f0f0;
+    color: #222;
+    text-align: center;
+    margin: 20px;
+}
+
+h1 {
+    color: #333;
+}
+
+/* Posa les dues caixes una al costat de l'altra */
+.contingut {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+.caixa {
+    background: white;
+    border: 2px solid #ccc;
+    border-radius: 8px;
+    padding: 15px;
+    margin: 10px;
+}
+
+img {
+    border: 2px solid #999;
+    max-width: 100%;
+    height: auto;
+}
+
+/* L'últim color i la seqüència, en gran */
+#ultim, #sequencia {
+    font-size: 28px;
+    font-weight: bold;
+    min-height: 30px;
+}
+
+/* Botons */
+button {
+    font-size: 16px;
+    padding: 10px 16px;
+    margin: 8px 4px;
+    border: none;
+    border-radius: 6px;
+    background: #4070d0;
+    color: white;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #2f5bb0;
+}
+
+.pie-pagina {
+    text-align: center;
+    font-size: 0.75rem;
+    color: #888;
+    margin-top: 2rem;
+    padding: 10px 0;
+}
+
+/* Colors de les paraules */
+.vermell  { color: #e00000; }
+.groc     { color: #d0a000; }
+.blau     { color: #2040d0; }
+.verd     { color: #009000; }
