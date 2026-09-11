@@ -1,10 +1,19 @@
+// =============================================================================
+// Copyright (c) 2026 Raúl Salas Sahuquillo. All Rights Reserved.
+// Distributed under the terms of the Raúl Private License v1.2 (RPL-v1.2).
+//
+// This software and associated files are part of an external research project.
+// Use, study, and adaptation are permitted provided that credit is given to
+// the author (Raúl Salas Sahuquillo). External contributions and Pull Requests
+// are strictly not accepted.
+// For full terms and conditions, see the LICENSE file in the project root.
+// =============================================================================
+
 import 'dart:async';
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:simon_app/core/app_theme.dart';
-
-const String computerIp = '10.150.104.100';
 
 class NextScreen extends StatefulWidget {
   const NextScreen({super.key});
@@ -14,11 +23,16 @@ class NextScreen extends StatefulWidget {
 }
 
 class _NextScreenState extends State<NextScreen> {
-  late final Stream<Map<String, dynamic>> _dataStream;
+  String computerIp = '172.19.217.25';
+  late Stream<Map<String, dynamic>> _dataStream;
 
   @override
   void initState() {
     super.initState();
+    _iniciarStream();
+  }
+
+  void _iniciarStream() {
     _dataStream = Stream.periodic(const Duration(milliseconds: 500))
         .asyncMap((_) => _fetchData());
   }
@@ -26,7 +40,7 @@ class _NextScreenState extends State<NextScreen> {
   Future<Map<String, dynamic>> _fetchData() async {
     try {
       final url = Uri.parse('http://$computerIp:5000/get_estat');
-      final response = await http.get(url).timeout(const Duration(seconds: 2));
+      final response = await http.get(url).timeout(const Duration(seconds: 3));
 
       if (response.statusCode == 200) {
         return json.decode(response.body) as Map<String, dynamic>;
@@ -40,14 +54,15 @@ class _NextScreenState extends State<NextScreen> {
 
   Future<void> _moureServos() async {
     try {
-      final url = Uri.parse('http://$computerIp:5000/actuar1');
-      final response = await http.get(url).timeout(const Duration(seconds: 3));
+      final url = Uri.parse('http://$computerIp:5000/actuar');
+      final response = await http.post(url).timeout(const Duration(seconds: 4));
 
       if (mounted) {
         if (response.statusCode == 200) {
+          final body = json.decode(response.body);
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              content: Text('Servos moguts correctament!'),
+            SnackBar(
+              content: Text(body['status'] ?? 'Servos moguts correctament!'),
               backgroundColor: Colors.green,
             ),
           );
@@ -72,6 +87,43 @@ class _NextScreenState extends State<NextScreen> {
     }
   }
 
+  void _canviarIpDialog() {
+    final controller = TextEditingController(text: computerIp);
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Configurar IP de la Pi'),
+        content: TextField(
+          controller: controller,
+          decoration: const InputDecoration(
+            hintText: 'Ex: 172.19.217.25',
+            labelText: 'Adreça IP',
+          ),
+          keyboardType: TextInputType.text,
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('Cancel·lar'),
+          ),
+          ElevatedButton(
+            onPressed: () {
+              final novaIp = controller.text.trim();
+              if (novaIp.isNotEmpty) {
+                setState(() {
+                  computerIp = novaIp;
+                  _iniciarStream();
+                });
+              }
+              Navigator.pop(context);
+            },
+            child: const Text('Desar'),
+          ),
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -79,6 +131,13 @@ class _NextScreenState extends State<NextScreen> {
         title: const Text('Controlador'),
         backgroundColor: AppTheme.appBarTheme.backgroundColor,
         titleTextStyle: AppTheme.appBarTheme.titleTextStyle,
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.settings_ethernet),
+            onPressed: _canviarIpDialog,
+            tooltip: 'Canviar IP',
+          ),
+        ],
       ),
       body: StreamBuilder<Map<String, dynamic>>(
         stream: _dataStream,
@@ -91,10 +150,21 @@ class _NextScreenState extends State<NextScreen> {
             return Center(
               child: Padding(
                 padding: const EdgeInsets.all(16.0),
-                child: Text(
-                  'Error en carregar les dades:\n${snapshot.error}',
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(color: Colors.red, fontSize: 16),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      'Error en carregar les dades:\n${snapshot.error}',
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(color: Colors.red, fontSize: 16),
+                    ),
+                    const SizedBox(height: 16),
+                    ElevatedButton.icon(
+                      onPressed: _canviarIpDialog,
+                      icon: const Icon(Icons.edit),
+                      label: const Text('Ajustar IP'),
+                    ),
+                  ],
                 ),
               ),
             );
@@ -120,13 +190,19 @@ class _NextScreenState extends State<NextScreen> {
                   color: Colors.blue,
                   child: Column(
                     children: [
-                      _buildDataRow('Moviment Actiu:', movent ? 'SÍ' : 'NO',
-                          valueColor: movent ? Colors.green : Colors.red),
+                      _buildDataRow(
+                        'Moviment Actiu:',
+                        movent ? 'SÍ' : 'NO',
+                        valueColor: movent ? Colors.green : Colors.red,
+                      ),
                       const Divider(),
                       _buildDataRow('Puntuació Total:', '$total'),
                       const Divider(),
-                      _buildDataRow('Últim Color:', '$ultim',
-                          valueColor: _getColorForName(ultim.toString())),
+                      _buildDataRow(
+                        'Últim Color:',
+                        '$ultim',
+                        valueColor: _getColorForName(ultim.toString()),
+                      ),
                     ],
                   ),
                 ),
@@ -137,37 +213,38 @@ class _NextScreenState extends State<NextScreen> {
                   color: Colors.orange,
                   child: sequencia.isEmpty
                       ? const Padding(
-                    padding: EdgeInsets.symmetric(vertical: 8.0),
-                    child: Text('La seqüència està buida',
-                        style: TextStyle(fontStyle: FontStyle.italic)),
-                  )
-                      : Wrap(
-                    spacing: 8.0,
-                    runSpacing: 4.0,
-                    children: sequencia.map((colorName) {
-                      return Chip(
-                        backgroundColor: _getColorForName(colorName.toString())
-                            .withOpacity(0.2),
-                        side: BorderSide(
-                            color: _getColorForName(colorName.toString())),
-                        label: Text(
-                          colorName.toString(),
-                          style: TextStyle(
-                            fontWeight: FontWeight.bold,
-                            color: _getColorForName(colorName.toString()),
+                          padding: EdgeInsets.symmetric(vertical: 8.0),
+                          child: Text(
+                            'La seqüència està buida',
+                            style: TextStyle(fontStyle: FontStyle.italic),
                           ),
+                        )
+                      : Wrap(
+                          spacing: 8.0,
+                          runSpacing: 4.0,
+                          children: sequencia.map((colorName) {
+                            return Chip(
+                              backgroundColor: _getColorForName(colorName.toString())
+                                  .withOpacity(0.2),
+                              side: BorderSide(
+                                color: _getColorForName(colorName.toString()),
+                              ),
+                              label: Text(
+                                colorName.toString(),
+                                style: TextStyle(
+                                  fontWeight: FontWeight.bold,
+                                  color: _getColorForName(colorName.toString()),
+                                ),
+                              ),
+                            );
+                          }).toList(),
                         ),
-                      );
-                    }).toList(),
-                  ),
                 ),
                 const SizedBox(height: 32),
-
-                // Botó per moure els servos
                 ElevatedButton.icon(
-                  onPressed: _moureServos,
+                  onPressed: movent ? null : _moureServos,
                   icon: const Icon(Icons.settings_remote, size: 28),
-                  label: const Text('Moure Servos'),
+                  label: Text(movent ? 'Movent servos...' : 'Moure Servos'),
                   style: ElevatedButton.styleFrom(
                     padding: const EdgeInsets.symmetric(vertical: 16),
                     textStyle: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
@@ -202,7 +279,10 @@ class _NextScreenState extends State<NextScreen> {
                 Text(
                   title,
                   style: TextStyle(
-                      fontSize: 18, fontWeight: FontWeight.bold, color: color),
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold,
+                    color: color,
+                  ),
                 ),
               ],
             ),
@@ -220,8 +300,10 @@ class _NextScreenState extends State<NextScreen> {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(label,
-              style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w500)),
+          Text(
+            label,
+            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
+          ),
           Text(
             value,
             style: TextStyle(

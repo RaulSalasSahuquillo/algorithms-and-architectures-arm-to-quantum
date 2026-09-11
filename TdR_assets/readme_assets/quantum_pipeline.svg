@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 220" width="100%" height="220">
+  <defs>
+    <linearGradient id="bgGradQ" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#090d16"/>
+      <stop offset="100%" stop-color="#05080f"/>
+    </linearGradient>
+    <linearGradient id="blueGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#3b82f6"/>
+      <stop offset="100%" stop-color="#06b6d4"/>
+    </linearGradient>
+    <linearGradient id="purpleGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#8b5cf6"/>
+      <stop offset="100%" stop-color="#ec4899"/>
+    </linearGradient>
+  </defs>
+
+  <style>
+    .card-c { fill: #0f172a; stroke: #1e3a8a; stroke-width: 1.2; rx: 8px; }
+    .card-q { fill: #110d24; stroke: #581c87; stroke-width: 1.2; rx: 8px; }
+    .sect-title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace; font-size: 11px; font-weight: 700; letter-spacing: 1.2px; }
+    .h-name { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 14px; font-weight: 600; fill: #f8fafc; }
+    .prop-txt { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace; font-size: 11px; fill: #94a3b8; }
+    .math-txt { font-family: "DejaVu Sans", "Liberation Sans", monospace; font-size: 12px; font-weight: bold; }
+    .badge { rx: 4px; font-family: monospace; font-size: 9.5px; font-weight: 600; }
+  </style>
+
+  <rect width="880" height="220" rx="12" fill="url(#bgGradQ)" stroke="#1e293b" stroke-width="1.2"/>
+
+  <!-- Left: Classical Column -->
+  <text x="35" y="32" class="sect-title" fill="#38bdf8">CLASSICAL COMPUTATIONAL PARADIGM</text>
+  
+  <g transform="translate(30, 46)">
+    <rect width="390" height="150" class="card-c"/>
+    <text x="20" y="30" class="h-name">ARM Cortex-A76 &amp; Silicon CMOS</text>
+    
+    <text x="20" y="58" class="prop-txt">State Vector:</text>
+    <text x="130" y="58" class="math-txt" fill="#38bdf8">b ∈ { 0, 1 }</text>
+    
+    <text x="20" y="82" class="prop-txt">Physics Base:</text>
+    <text x="130" y="82" class="prop-txt" fill="#e2e8f0">MOSFET Gate Saturation (0V / 3.3V)</text>
+    
+    <text x="20" y="106" class="prop-txt">Logic Operators:</text>
+    <text x="130" y="106" class="prop-txt" fill="#e2e8f0">AND, OR, NOT, XOR, NAND (Boolean)</text>
+
+    <text x="20" y="130" class="prop-txt">Search Scaling:</text>
+    <rect x="130" y="117" width="65" height="18" fill="#1e293b" class="badge"/>
+    <text x="136" y="130" fill="#f87171" font-family="monospace" font-weight="bold" font-size="11">O(N)</text>
+    <text x="205" y="130" class="prop-txt" fill="#64748b">Exponential Exhaustion</text>
+  </g>
+
+  <!-- Central VS Divider -->
+  <line x1="440" y1="20" x2="440" y2="205" stroke="#334155" stroke-width="1.2" stroke-dasharray="3 4"/>
+  <circle cx="440" cy="115" r="14" fill="#0f172a" stroke="#475569" stroke-width="1"/>
+  <text x="440" y="119" fill="#94a3b8" font-family="monospace" font-size="10" font-weight="bold" text-anchor="middle">VS</text>
+
+  <!-- Right: Quantum Column -->
+  <text x="475" y="32" class="sect-title" fill="#f472b6">QUANTUM COMPUTATIONAL PARADIGM</text>
+
+  <g transform="translate(460, 46)">
+    <rect width="390" height="150" class="card-q"/>
+    <text x="20" y="30" class="h-name">Superconducting Transmon &amp; Qiskit</text>
+    
+    <text x="20" y="58" class="prop-txt">State Vector:</text>
+    <text x="130" y="58" class="math-txt" fill="#f472b6">|ψ⟩ = α|0⟩ + β|1⟩, |α|²+|β|²=1</text>
+    
+    <text x="20" y="82" class="prop-txt">Physics Base:</text>
+    <text x="130" y="82" class="prop-txt" fill="#e2e8f0">Superposition, Entanglement, Phase</text>
+    
+    <text x="20" y="106" class="prop-txt">Unitary Operators:</text>
+    <text x="130" y="106" class="prop-txt" fill="#e2e8f0">Hadamard (H), Pauli-X, CNOT, QFT</text>
+
+    <text x="20" y="130" class="prop-txt">Search Scaling:</text>
+    <rect x="130" y="117" width="75" height="18" fill="#2e1065" class="badge"/>
+    <text x="136" y="130" fill="#34d399" font-family="monospace" font-weight="bold" font-size="11">O(√N)</text>
+    <text x="215" y="130" class="prop-txt" fill="#64748b">Grover Quadratic Speedup</text>
+  </g>
+</svg>

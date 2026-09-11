@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 260" width="100%" height="260">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b111e"/>
+      <stop offset="100%" stop-color="#070a12"/>
+    </linearGradient>
+    <linearGradient id="cyanLine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#818cf8"/>
+    </linearGradient>
+    <linearGradient id="emeraldLine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <linearGradient id="amberLine" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#f87171"/>
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+
+  <style>
+    .box { fill: #111a2e; stroke: #1e293b; stroke-width: 1.5; rx: 8px; }
+    .box-active { fill: #132238; stroke: #38bdf8; stroke-width: 1.5; rx: 8px; }
+    .title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace; font-size: 11px; font-weight: 700; fill: #94a3b8; letter-spacing: 1px; }
+    .node-title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 13px; font-weight: 600; fill: #f8fafc; }
+    .node-sub { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace; font-size: 10.5px; fill: #64748b; }
+    .wire { stroke: #334155; stroke-width: 1.8; stroke-dasharray: 4 4; fill: none; }
+    .wire-active { stroke: url(#cyanLine); stroke-width: 2; fill: none; }
+    .pill { rx: 4px; font-family: monospace; font-size: 9.5px; font-weight: 600; }
+  </style>
+
+  <!-- Background Canvas -->
+  <rect width="880" height="260" rx="12" fill="url(#bgGrad)" stroke="#1e293b" stroke-width="1.2"/>
+
+  <!-- Subsystem Boundaries / Group Tags -->
+  <text x="30" y="32" class="title">I. PERCEPTION PIPELINE</text>
+  <text x="330" y="32" class="title">II. ORCHESTRATION &amp; TELEMETRY</text>
+  <text x="640" y="32" class="title">III. PHYSICAL ACTUATION</text>
+
+  <!-- Divider Verticals -->
+  <line x1="305" y1="20" x2="305" y2="240" stroke="#1e293b" stroke-width="1" stroke-dasharray="2 4"/>
+  <line x1="615" y1="20" x2="615" y2="240" stroke="#1e293b" stroke-width="1" stroke-dasharray="2 4"/>
+
+  <!-- Box 1: Camera -->
+  <g transform="translate(30, 48)">
+    <rect width="115" height="74" class="box"/>
+    <text x="14" y="28" class="node-title">Camera Module</text>
+    <text x="14" y="46" class="node-sub">Overhead 30 FPS</text>
+    <rect x="14" y="52" width="60" height="14" fill="#0369a1" class="pill"/>
+    <text x="18" y="63" fill="#e0f2fe" font-size="9" font-family="monospace">1080p / CSI</text>
+  </g>
+
+  <!-- Arrow 1 to 2 -->
+  <path d="M 145 85 L 175 85" stroke="url(#cyanLine)" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+  <polygon points="175,81 183,85 175,89" fill="#818cf8"/>
+
+  <!-- Box 2: OpenCV Pipeline -->
+  <g transform="translate(183, 48)">
+    <rect width="105" height="74" class="box-active"/>
+    <text x="12" y="28" class="node-title">OpenCV Vision</text>
+    <text x="12" y="46" class="node-sub">HSV Thresholding</text>
+    <text x="12" y="60" class="node-sub">ROI Brightness</text>
+  </g>
+
+  <!-- Arrow 2 to 3 -->
+  <path d="M 288 85 L 330 85" stroke="url(#cyanLine)" stroke-width="2" fill="none"/>
+  <polygon points="330,81 338,85 330,89" fill="#818cf8"/>
+
+  <!-- Box 3: Flask State Machine -->
+  <g transform="translate(338, 48)">
+    <rect width="125" height="74" class="box-active"/>
+    <text x="14" y="26" class="node-title">Flask Server</text>
+    <text x="14" y="44" class="node-sub">simon.py • Daemon</text>
+    <text x="14" y="58" class="node-sub">Debounce &amp; FIFO</text>
+  </g>
+
+  <!-- Arrow 3 to 4 (Actuation) -->
+  <path d="M 463 85 L 640 85" stroke="url(#emeraldLine)" stroke-width="2" fill="none"/>
+  <polygon points="640,81 648,85 640,89" fill="#38bdf8"/>
+
+  <!-- Box 4: PCA9685 Driver -->
+  <g transform="translate(648, 48)">
+    <rect width="105" height="74" class="box"/>
+    <text x="14" y="26" class="node-title">PCA9685 I2C</text>
+    <text x="14" y="44" class="node-sub">12-bit PWM / 50Hz</text>
+    <text x="14" y="58" class="node-sub">4x Servo Channels</text>
+  </g>
+
+  <!-- Arrow 4 to 5 (Physical Game) -->
+  <path d="M 753 85 L 778 85" stroke="#38bdf8" stroke-width="2" fill="none"/>
+  <polygon points="778,81 786,85 778,89" fill="#38bdf8"/>
+
+  <!-- Box 5: Physical Simon Console -->
+  <g transform="translate(786, 48)">
+    <rect width="70" height="74" class="box-active" stroke="#f43f5e"/>
+    <text x="12" y="28" class="node-title" fill="#fda4af">Simon</text>
+    <text x="12" y="46" class="node-sub">Console</text>
+    <circle cx="22" cy="58" r="4" fill="#ef4444"/>
+    <circle cx="34" cy="58" r="4" fill="#22c55e"/>
+    <circle cx="46" cy="58" r="4" fill="#3b82f6"/>
+    <circle cx="58" cy="58" r="4" fill="#eab308"/>
+  </g>
+
+  <!-- Bottom Flow: Telemetry & Clients -->
+  <!-- Line down from Flask -->
+  <path d="M 400 122 L 400 156" stroke="#475569" stroke-width="1.8" fill="none"/>
+  <polygon points="396,156 400,164 404,156" fill="#64748b"/>
+
+  <!-- Box 6: REST API & Stream -->
+  <g transform="translate(338, 164)">
+    <rect width="125" height="68" class="box"/>
+    <text x="14" y="24" class="node-title">REST / SSE</text>
+    <text x="14" y="42" class="node-sub">/get_estat (JSON)</text>
+    <text x="14" y="56" class="node-sub">/actuar (POST)</text>
+  </g>
+
+  <!-- Connection to Flutter -->
+  <path d="M 338 198 L 220 198" stroke="#38bdf8" stroke-width="1.8" stroke-dasharray="3 3" fill="none"/>
+  <polygon points="220,194 212,198 220,202" fill="#38bdf8"/>
+
+  <!-- Box 7: Flutter App -->
+  <g transform="translate(75, 164)">
+    <rect width="137" height="68" class="box"/>
+    <text x="14" y="24" class="node-title">Flutter Dashboard</text>
+    <text x="14" y="42" class="node-sub">Cross-Platform UI</text>
+    <text x="14" y="56" class="node-sub">Real-Time Telemetry</text>
+  </g>
+
+  <!-- Physical Feedback Loop: Game Lenses -> Overhead Camera -->
+  <path d="M 820 48 C 820 12, 85 12, 85 48" stroke="#f43f5e" stroke-width="1.5" stroke-dasharray="4 4" fill="none" opacity="0.6"/>
+  <text x="450" y="16" fill="#f43f5e" font-family="monospace" font-size="9.5" text-anchor="middle" opacity="0.8">OPTICAL FEEDBACK (COLOR ILLUMINATION PULSES)</text>
+</svg>

@@ -1,0 +1,428 @@
+<!--
+=============================================================================
+Copyright (c) 2026 Raúl Salas Sahuquillo. All Rights Reserved.
+Distributed under the terms of the Raúl Private License v1.2 (RPL-v1.2).
+
+This software and associated files are part of an external research project.
+Use, study, and adaptation are permitted provided that credit is given to
+the author (Raúl Salas Sahuquillo). External contributions and Pull Requests
+are strictly not accepted.
+For full terms and conditions, see the LICENSE file in the project root.
+=============================================================================
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Customize and generate your own QR codes with QR Studio. Choose styles, colors, and add logos to create unique QR codes for your links.">
+    <title>QR Studio — Custom QR Code Generator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Animated background -->
+    <div class="bg-animation">
+        <div class="bg-orb bg-orb--1"></div>
+        <div class="bg-orb bg-orb--2"></div>
+        <div class="bg-orb bg-orb--3"></div>
+    </div>
+
+    <main class="app">
+        <!-- Header -->
+        <header class="header" id="header">
+            <div class="header__logo">
+                <svg class="header__icon" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="2" y="2" width="10" height="10" rx="2" fill="url(#grad1)"/>
+                    <rect x="20" y="2" width="10" height="10" rx="2" fill="url(#grad1)"/>
+                    <rect x="2" y="20" width="10" height="10" rx="2" fill="url(#grad1)"/>
+                    <rect x="14" y="14" width="4" height="4" rx="1" fill="url(#grad2)"/>
+                    <rect x="22" y="22" width="4" height="4" rx="1" fill="url(#grad2)"/>
+                    <rect x="14" y="24" width="4" height="4" rx="1" fill="url(#grad2)"/>
+                    <rect x="24" y="14" width="4" height="4" rx="1" fill="url(#grad2)"/>
+                    <defs>
+                        <linearGradient id="grad1" x1="0" y1="0" x2="32" y2="32">
+                            <stop stop-color="#818cf8"/>
+                            <stop offset="1" stop-color="#c084fc"/>
+                        </linearGradient>
+                        <linearGradient id="grad2" x1="0" y1="0" x2="32" y2="32">
+                            <stop stop-color="#f472b6"/>
+                            <stop offset="1" stop-color="#818cf8"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <h1 class="header__title">QR Studio</h1>
+            </div>
+            <p class="header__subtitle">Customize and generate your own QR codes with QR Studio. Choose styles, colors, and add logos to create unique QR codes for your links.</p>
+        </header>
+
+        <!-- Main content -->
+        <div class="content">
+            <!-- Left panel: Controls -->
+            <section class="panel panel--controls" id="controls-panel">
+                <!-- URL Input -->
+                <div class="control-group" id="url-group">
+                    <label class="control-group__label" for="url-input">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+                            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+                        </svg>
+                        Link or text
+                    </label>
+                    <div class="input-wrapper">
+                        <input type="text" id="url-input" class="input" placeholder="https://your-link.com" autocomplete="url">
+                        <button id="paste-btn" class="btn btn--icon" title="Paste from clipboard" type="button">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tabs for customization -->
+                <div class="tabs" id="customization-tabs">
+                    <button class="tab tab--active" data-tab="style" id="tab-style" type="button">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                        </svg>
+                        Estilo
+                    </button>
+                    <button class="tab" data-tab="colors" id="tab-colors" type="button">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="13.5" cy="6.5" r="2.5"/>
+                            <circle cx="17.5" cy="10.5" r="2.5"/>
+                            <circle cx="8.5" cy="7.5" r="2.5"/>
+                            <circle cx="6.5" cy="12.5" r="2.5"/>
+                            <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.93 0 1.5-.65 1.5-1.5 0-.39-.12-.76-.35-1.04A1.47 1.47 0 0 1 13.5 18c0-.83.67-1.5 1.5-1.5h1.78A6.97 6.97 0 0 0 22 12c0-5.09-4.47-10-10-10z"/>
+                        </svg>
+                        Colores
+                    </button>
+                    <button class="tab" data-tab="logo" id="tab-logo" type="button">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                            <circle cx="8.5" cy="8.5" r="1.5"/>
+                            <polyline points="21 15 16 10 5 21"/>
+                        </svg>
+                        Logo
+                    </button>
+                </div>
+
+                <!-- Tab Content: Style -->
+                <div class="tab-content tab-content--active" data-content="style" id="content-style">
+                    <!-- Dot Style -->
+                    <div class="control-group">
+                        <label class="control-group__label">Dot style</label>
+                        <div class="style-grid" id="dot-style-grid">
+                            <button class="style-option style-option--active" data-dot="square" title="Square" type="button">
+                                <svg viewBox="0 0 40 40"><rect x="4" y="4" width="32" height="32" rx="2" fill="currentColor"/></svg>
+                            </button>
+                            <button class="style-option" data-dot="dots" title="Dots" type="button">
+                                <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="currentColor"/></svg>
+                            </button>
+                            <button class="style-option" data-dot="rounded" title="Rounded" type="button">
+                                <svg viewBox="0 0 40 40"><rect x="4" y="4" width="32" height="32" rx="10" fill="currentColor"/></svg>
+                            </button>
+                            <button class="style-option" data-dot="extra-rounded" title="Extra rounded" type="button">
+                                <svg viewBox="0 0 40 40"><rect x="4" y="4" width="32" height="32" rx="16" fill="currentColor"/></svg>
+                            </button>
+                            <button class="style-option" data-dot="classy" title="Classy" type="button">
+                                <svg viewBox="0 0 40 40"><path d="M4 4h32v28a4 4 0 01-4 4H4V4z" fill="currentColor"/></svg>
+                            </button>
+                            <button class="style-option" data-dot="classy-rounded" title="Classy rounded" type="button">
+                                <svg viewBox="0 0 40 40"><path d="M8 4h24a4 4 0 014 4v24a8 8 0 01-8 8H4V8a4 4 0 014-4z" fill="currentColor"/></svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Corner Square Style -->
+                    <div class="control-group">
+                        <label class="control-group__label">Corner style (outer)</label>
+                        <div class="style-grid" id="corner-square-grid">
+                            <button class="style-option style-option--active" data-corner-square="square" title="Square" type="button">
+                                <svg viewBox="0 0 40 40"><rect x="4" y="4" width="32" height="32" rx="0" stroke="currentColor" stroke-width="6" fill="none"/></svg>
+                            </button>
+                            <button class="style-option" data-corner-square="dot" title="Dot" type="button">
+                                <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="15" stroke="currentColor" stroke-width="6" fill="none"/></svg>
+                            </button>
+                            <button class="style-option" data-corner-square="extra-rounded" title="Extra rounded" type="button">
+                                <svg viewBox="0 0 40 40"><rect x="4" y="4" width="32" height="32" rx="12" stroke="currentColor" stroke-width="6" fill="none"/></svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Corner Dot Style -->
+                    <div class="control-group">
+                        <label class="control-group__label">Corner style (inner)</label>
+                        <div class="style-grid" id="corner-dot-grid">
+                            <button class="style-option style-option--active" data-corner-dot="square" title="Square" type="button">
+                                <svg viewBox="0 0 40 40"><rect x="10" y="10" width="20" height="20" rx="0" fill="currentColor"/></svg>
+                            </button>
+                            <button class="style-option" data-corner-dot="dot" title="Dot" type="button">
+                                <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="10" fill="currentColor"/></svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Size -->
+                    <div class="control-group">
+                        <label class="control-group__label" for="size-slider">
+                            Size: <span id="size-value">300</span>px
+                        </label>
+                        <input type="range" id="size-slider" class="slider" min="200" max="600" value="300" step="10">
+                    </div>
+
+                    <!-- Error Correction -->
+                    <div class="control-group">
+                        <label class="control-group__label" for="error-correction">Error correction</label>
+                        <select id="error-correction" class="select">
+                            <option value="L">Low (7%)</option>
+                            <option value="M" selected>Medium (15%)</option>
+                            <option value="Q">High (25%)</option>
+                            <option value="H">Maximum (30%)</option>
+                        </select>
+                    </div>
+
+                    <!-- Margin -->
+                    <div class="control-group">
+                        <label class="control-group__label" for="margin-slider">
+                            Margin: <span id="margin-value">10</span>px
+                        </label>
+                        <input type="range" id="margin-slider" class="slider" min="0" max="50" value="10" step="1">
+                    </div>
+                </div>
+
+                <!-- Tab Content: Colors -->
+                <div class="tab-content" data-content="colors" id="content-colors">
+                    <!-- Color Mode -->
+                    <div class="control-group">
+                        <label class="control-group__label">Dot color mode</label>
+                        <div class="toggle-group" id="color-mode-toggle">
+                            <button class="toggle toggle--active" data-mode="single" id="toggle-single" type="button">Solid</button>
+                            <button class="toggle" data-mode="gradient" id="toggle-gradient" type="button">Gradient</button>
+                        </div>
+                    </div>
+
+                    <!-- Single Color -->
+                    <div id="single-color-group">
+                        <div class="control-group">
+                            <label class="control-group__label" for="dot-color">Dot color</label>
+                            <div class="color-picker-wrapper">
+                                <input type="color" id="dot-color" class="color-input" value="#1a1a2e">
+                                <input type="text" id="dot-color-hex" class="color-hex-input" value="#1a1a2e" maxlength="7">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Gradient Colors -->
+                    <div id="gradient-color-group" class="hidden">
+                        <div class="control-group">
+                            <label class="control-group__label">Gradient type</label>
+                            <div class="toggle-group">
+                                <button class="toggle toggle--active" data-gradient-type="linear" id="toggle-linear" type="button">Linear</button>
+                                <button class="toggle" data-gradient-type="radial" id="toggle-radial" type="button">Radial</button>
+                            </div>
+                        </div>
+                        <div class="control-group">
+                            <label class="control-group__label" for="gradient-color-1">Start color</label>
+                            <div class="color-picker-wrapper">
+                                <input type="color" id="gradient-color-1" class="color-input" value="#818cf8">
+                                <input type="text" id="gradient-color-1-hex" class="color-hex-input" value="#818cf8" maxlength="7">
+                            </div>
+                        </div>
+                        <div class="control-group">
+                            <label class="control-group__label" for="gradient-color-2">End color</label>
+                            <div class="color-picker-wrapper">
+                                <input type="color" id="gradient-color-2" class="color-input" value="#c084fc">
+                                <input type="text" id="gradient-color-2-hex" class="color-hex-input" value="#c084fc" maxlength="7">
+                            </div>
+                        </div>
+                        <div class="control-group">
+                            <label class="control-group__label" for="gradient-rotation">
+                                Rotation: <span id="gradient-rotation-value">0</span>°
+                            </label>
+                            <input type="range" id="gradient-rotation" class="slider" min="0" max="360" value="0" step="5">
+                        </div>
+                    </div>
+
+                    <!-- Background Color -->
+                    <div class="control-group">
+                        <label class="control-group__label" for="bg-color">Background color</label>
+                        <div class="color-picker-wrapper">
+                            <input type="color" id="bg-color" class="color-input" value="#ffffff">
+                            <input type="text" id="bg-color-hex" class="color-hex-input" value="#ffffff" maxlength="7">
+                        </div>
+                    </div>
+
+                    <!-- Corner Colors -->
+                    <div class="control-group">
+                        <label class="control-group__label" for="corner-color">Corner color</label>
+                        <div class="color-picker-wrapper">
+                            <input type="color" id="corner-color" class="color-input" value="#1a1a2e">
+                            <input type="text" id="corner-color-hex" class="color-hex-input" value="#1a1a2e" maxlength="7">
+                        </div>
+                    </div>
+
+                    <!-- Presets -->
+                    <div class="control-group">
+                        <label class="control-group__label">Color presets</label>
+                        <div class="preset-grid" id="color-presets">
+                            <button class="preset-swatch" data-preset="midnight" title="Midnight" type="button">
+                                <span style="background: linear-gradient(135deg, #667eea, #764ba2)"></span>
+                            </button>
+                            <button class="preset-swatch" data-preset="sunset" title="Sunset" type="button">
+                                <span style="background: linear-gradient(135deg, #f093fb, #f5576c)"></span>
+                            </button>
+                            <button class="preset-swatch" data-preset="ocean" title="Ocean" type="button">
+                                <span style="background: linear-gradient(135deg, #4facfe, #00f2fe)"></span>
+                            </button>
+                            <button class="preset-swatch" data-preset="forest" title="Forest" type="button">
+                                <span style="background: linear-gradient(135deg, #43e97b, #38f9d7)"></span>
+                            </button>
+                            <button class="preset-swatch" data-preset="fire" title="Fire" type="button">
+                                <span style="background: linear-gradient(135deg, #fa709a, #fee140)"></span>
+                            </button>
+                            <button class="preset-swatch" data-preset="monochrome" title="Monochrome" type="button">
+                                <span style="background: linear-gradient(135deg, #2d2d2d, #0a0a0a)"></span>
+                            </button>
+                            <button class="preset-swatch" data-preset="neon" title="Neon" type="button">
+                                <span style="background: linear-gradient(135deg, #00ff87, #60efff)"></span>
+                            </button>
+                            <button class="preset-swatch" data-preset="royal" title="Royal" type="button">
+                                <span style="background: linear-gradient(135deg, #a855f7, #3b82f6)"></span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab Content: Logo -->
+                <div class="tab-content" data-content="logo" id="content-logo">
+                    <div class="control-group">
+                        <label class="control-group__label">Center image (logo)</label>
+                        <div class="logo-upload" id="logo-upload-area">
+                            <input type="file" id="logo-input" accept="image/*" class="visually-hidden">
+                            <div class="logo-upload__content" id="logo-placeholder">
+                                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                                    <circle cx="8.5" cy="8.5" r="1.5"/>
+                                    <polyline points="21 15 16 10 5 21"/>
+                                </svg>
+                                <p>Drag and drop an image here or click to browse</p>
+                                <span class="logo-upload__hint">PNG, JPG, SVG • Max 2MB</span>
+                            </div>
+                            <div class="logo-upload__preview hidden" id="logo-preview">
+                                <img id="logo-preview-img" alt="Logo preview">
+                                <button id="logo-remove" class="btn btn--danger btn--sm" type="button">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <line x1="18" y1="6" x2="6" y2="18"/>
+                                        <line x1="6" y1="6" x2="18" y2="18"/>
+                                    </svg>
+                                    Remove
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="control-group">
+                        <label class="control-group__label" for="logo-size-slider">
+                            Logo size: <span id="logo-size-value">0.4</span>
+                        </label>
+                        <input type="range" id="logo-size-slider" class="slider" min="0.1" max="0.5" value="0.4" step="0.05">
+                    </div>
+
+                    <div class="control-group">
+                        <label class="control-group__label" for="logo-margin-slider">
+                            Logo margin: <span id="logo-margin-value">5</span>px
+                        </label>
+                        <input type="range" id="logo-margin-slider" class="slider" min="0" max="20" value="5" step="1">
+                    </div>
+
+                    <div class="control-group">
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" id="logo-dots-hide" checked>
+                            <label for="logo-dots-hide">Hide dots behind logo</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Generate Button -->
+                <button id="generate-btn" class="btn btn--primary btn--full" type="button">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="16 3 21 3 21 8"/>
+                        <line x1="4" y1="20" x2="21" y2="3"/>
+                        <polyline points="21 16 21 21 16 21"/>
+                        <line x1="15" y1="15" x2="21" y2="21"/>
+                        <line x1="4" y1="4" x2="9" y2="9"/>
+                    </svg>
+                    Generate QR
+                </button>
+            </section>
+
+            <!-- Right panel: Preview -->
+            <section class="panel panel--preview" id="preview-panel">
+                <div class="preview-area">
+                    <div class="preview-placeholder" id="preview-placeholder">
+                        <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" opacity="0.3">
+                            <rect x="3" y="3" width="7" height="7"/>
+                            <rect x="14" y="3" width="7" height="7"/>
+                            <rect x="3" y="14" width="7" height="7"/>
+                            <rect x="14" y="14" width="3" height="3"/>
+                            <rect x="18" y="14" width="3" height="3"/>
+                            <rect x="14" y="18" width="3" height="3"/>
+                            <rect x="18" y="18" width="3" height="3"/>
+                        </svg>
+                        <p>Your QR code will appear here</p>
+                        <span>Enter a link and customize the design</span>
+                    </div>
+                    <div id="qr-canvas" class="qr-canvas hidden"></div>
+                </div>
+
+                <!-- Download Buttons -->
+                <div class="download-actions hidden" id="download-actions">
+                    <button id="download-png" class="btn btn--download" type="button">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                            <polyline points="7 10 12 15 17 10"/>
+                            <line x1="12" y1="15" x2="12" y2="3"/>
+                        </svg>
+                        PNG
+                    </button>
+                    <button id="download-svg" class="btn btn--download" type="button">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                            <polyline points="7 10 12 15 17 10"/>
+                            <line x1="12" y1="15" x2="12" y2="3"/>
+                        </svg>
+                        SVG
+                    </button>
+                    <button id="download-jpeg" class="btn btn--download" type="button">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                            <polyline points="7 10 12 15 17 10"/>
+                            <line x1="12" y1="15" x2="12" y2="3"/>
+                        </svg>
+                        JPEG
+                    </button>
+                </div>
+            </section>
+        </div>
+
+        <footer class="footer">
+            <p>Made by Raúl Salas Sahuquillo — QR Studio</p>
+            <p>
+                <a href="https://github.com/RaulSalasSahuquillo" target="_blank" rel="noopener noreferrer" class="github-link" aria-label="GitHub">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M12 .296c-6.63 0-12 5.373-12 12 0 5.302 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.757-1.333-1.757-1.09-.745.083-.73.083-.73 1.205.085 1.84 1.236 1.84 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.775.418-1.305.762-1.605-2.665-.305-5.466-1.332-5.466-5.93 0-1.31.468-2.381 1.235-3.221-.123-.304-.535-1.527.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.98-.399 3-.405 1.02.006 2.043.139 3 .405 2.289-1.552 3.295-1.23 3.295-1.23.655 1.649.243 2.872.12 3.176.77.84 1.233 1.911 1.233 3.221 0 4.61-2.806 5.625-5.479 5.921.43.37.814 1.096.814 2.212 0 1.597-.015 2.885-.015 3.276 0 .32.216.694.825.576C20.565 22.092 24 17.595 24 12.296 24 5.669 18.627.296 12 .296z"/>
+                    </svg>
+                </a>
+            </p>
+        </footer>
+    </main>
+
+    <script src="https://unpkg.com/qr-code-styling@1.6.0-rc.1/lib/qr-code-styling.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

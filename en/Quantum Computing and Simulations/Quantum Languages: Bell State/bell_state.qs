@@ -1,18 +1,13 @@
-/*
-# -*- coding: utf-8 -*-
-# ==============================================================================
-# Copyright (c) 2026 Raúl Salas Sahuquillo. All Rights Reserved.
-# Distributed under the terms of the Raúl Private License v1.1 (RPL-v1.1).
-#
-# This software and associated files are part of an external research project.
-# Inspection, review, and educational use are permitted. Commercial use,
-# independent modifications, or external forks are strictly prohibited without
-# prior discussion and explicit written consent from the Copyright Holder.
-#
-# Contributions must be submitted via Pull Requests to the original repository.
-# For full terms and conditions, see the LICENSE file in the project root.
-# ==============================================================================
-*/
+// =============================================================================
+// Copyright (c) 2026 Raúl Salas Sahuquillo. All Rights Reserved.
+// Distributed under the terms of the Raúl Private License v1.2 (RPL-v1.2).
+//
+// This software and associated files are part of an external research project.
+// Use, study, and adaptation are permitted provided that credit is given to
+// the author (Raúl Salas Sahuquillo). External contributions and Pull Requests
+// are strictly not accepted.
+// For full terms and conditions, see the LICENSE file in the project root.
+// =============================================================================
 
 operation CreateBellState() : (Result, Result) {
     use (q1, q2) = (Qubit(), Qubit());

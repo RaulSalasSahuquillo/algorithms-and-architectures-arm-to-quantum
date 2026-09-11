@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <defs>
+    <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+  </defs>
+  <rect x="1.5" y="1.5" width="29" height="29" rx="8" fill="#0c1527" stroke="url(#grad1)" stroke-width="1.5"/>
+  <circle cx="6" cy="6" r="1.2" fill="#38bdf8" opacity="0.7"/>
+  <circle cx="26" cy="26" r="1.2" fill="#38bdf8" opacity="0.7"/>
+  <text x="16" y="21" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Fira Code', monospace" font-size="13.5" font-weight="800" fill="#38bdf8" letter-spacing="-0.5">01</text>
+</svg>

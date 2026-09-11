@@ -1,0 +1,6 @@
+# Dependències de Python per a les simulacions de computació quàntica
+qiskit>=1.0.0
+qiskit-ibm-runtime>=0.20.0
+cirq>=1.0.0
+numpy>=1.24.0
+matplotlib>=3.7.0
