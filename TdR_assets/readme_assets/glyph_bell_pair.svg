@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 22 22" width="20" height="20" role="presentation">
+  <line x1="2.5" y1="6.5" x2="19.5" y2="6.5" stroke="#9E8B74" stroke-width="1" stroke-opacity="0.6" />
+  <line x1="2.5" y1="15.5" x2="19.5" y2="15.5" stroke="#9E8B74" stroke-width="1" stroke-opacity="0.6" />
+  <line x1="11" y1="6.5" x2="11" y2="19" stroke="#C49555" stroke-width="1.35" />
+  <circle cx="11" cy="6.5" r="2.3" fill="#C49555">
+    <animate attributeName="opacity" values="0.5;1;0.5" dur="4.5s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines="0.42 0 0.58 1;0.42 0 0.58 1" />
+  </circle>
+  <circle cx="11" cy="15.5" r="3.6" fill="none" stroke="#C49555" stroke-width="1.35">
+    <animate attributeName="stroke-opacity" values="0.5;1;0.5" dur="4.5s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines="0.42 0 0.58 1;0.42 0 0.58 1" />
+  </circle>
+  <line x1="7.4" y1="15.5" x2="14.6" y2="15.5" stroke="#C49555" stroke-width="1.2" />
+</svg>

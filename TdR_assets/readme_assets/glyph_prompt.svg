@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 22 18" width="22" height="18" role="presentation">
+  <path d="M 4.5 5 L 9.5 9 L 4.5 13" fill="none" stroke="#B8704C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+  <line x1="12" y1="13" x2="17.5" y2="13" stroke="#C49555" stroke-width="1.5" stroke-linecap="round">
+    <animate attributeName="opacity" values="0.25;1;0.25" dur="3.2s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines="0.42 0 0.58 1;0.42 0 0.58 1" />
+  </line>
+</svg>

@@ -1,77 +1,318 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 220" width="100%" height="220">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" width="100%" role="img" aria-label="Quantum vs Classical Computational Paradigms Diagram">
   <defs>
-    <linearGradient id="bgGradQ" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#090d16"/>
-      <stop offset="100%" stop-color="#05080f"/>
+    <linearGradient id="qPlateBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#171412" />
+      <stop offset="50%" stop-color="#141210" />
+      <stop offset="100%" stop-color="#191613" />
     </linearGradient>
-    <linearGradient id="blueGrad" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#3b82f6"/>
-      <stop offset="100%" stop-color="#06b6d4"/>
-    </linearGradient>
-    <linearGradient id="purpleGrad" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#8b5cf6"/>
-      <stop offset="100%" stop-color="#ec4899"/>
+    <radialGradient id="blochSheen" cx="45%" cy="40%" r="55%">
+      <stop offset="0%" stop-color="#D4A86A" stop-opacity="0.09" />
+      <stop offset="100%" stop-color="#141210" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="groverGold" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F0D5A8" />
+      <stop offset="55%" stop-color="#D4A86A" />
+      <stop offset="100%" stop-color="#9A7340" />
     </linearGradient>
   </defs>
 
-  <style>
-    .card-c { fill: #0f172a; stroke: #1e3a8a; stroke-width: 1.2; rx: 8px; }
-    .card-q { fill: #110d24; stroke: #581c87; stroke-width: 1.2; rx: 8px; }
-    .sect-title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace; font-size: 11px; font-weight: 700; letter-spacing: 1.2px; }
-    .h-name { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 14px; font-weight: 600; fill: #f8fafc; }
-    .prop-txt { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace; font-size: 11px; fill: #94a3b8; }
-    .math-txt { font-family: "DejaVu Sans", "Liberation Sans", monospace; font-size: 12px; font-weight: bold; }
-    .badge { rx: 4px; font-family: monospace; font-size: 9.5px; font-weight: 600; }
-  </style>
+  <!-- Outer Architectural Plate -->
+  <rect x="1" y="1" width="958" height="458" rx="10" fill="url(#qPlateBg)" stroke="#362F28" stroke-width="1" />
+  <rect x="7" y="7" width="946" height="446" rx="7" fill="none" stroke="#231F1B" stroke-width="0.75" />
 
-  <rect width="880" height="220" rx="12" fill="url(#bgGradQ)" stroke="#1e293b" stroke-width="1.2"/>
+  <!-- Editorial Header -->
+  <text x="26" y="29" font-family='"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace' font-size="9" letter-spacing="1.4" fill="#A69888">FIG. 02  —  DETERMINISTIC SILICON VS. HILBERT-SPACE AMPLITUDE AMPLIFICATION</text>
+  <text x="934" y="29" text-anchor="end" font-family='"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace' font-size="8.8" letter-spacing="1.1" fill="#D4A86A">O(N) SERIAL  ⟷  O(√N) GROVER</text>
+  <line x1="24" y1="41" x2="936" y2="41" stroke="#2B251F" stroke-width="1" />
 
-  <!-- Left: Classical Column -->
-  <text x="35" y="32" class="sect-title" fill="#38bdf8">CLASSICAL COMPUTATIONAL PARADIGM</text>
-  
-  <g transform="translate(30, 46)">
-    <rect width="390" height="150" class="card-c"/>
-    <text x="20" y="30" class="h-name">ARM Cortex-A76 &amp; Silicon CMOS</text>
-    
-    <text x="20" y="58" class="prop-txt">State Vector:</text>
-    <text x="130" y="58" class="math-txt" fill="#38bdf8">b ∈ { 0, 1 }</text>
-    
-    <text x="20" y="82" class="prop-txt">Physics Base:</text>
-    <text x="130" y="82" class="prop-txt" fill="#e2e8f0">MOSFET Gate Saturation (0V / 3.3V)</text>
-    
-    <text x="20" y="106" class="prop-txt">Logic Operators:</text>
-    <text x="130" y="106" class="prop-txt" fill="#e2e8f0">AND, OR, NOT, XOR, NAND (Boolean)</text>
+  <!-- ======================================================================= -->
+  <!-- LEFT PANEL: CLASSICAL PARADIGM (x = 24..316, y = 56..344)               -->
+  <!-- ======================================================================= -->
+  <g>
+    <rect x="24" y="56" width="292" height="288" rx="7" fill="#1B1815" stroke="#332C25" stroke-width="1" />
+    <text x="40" y="76" font-family='"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace' font-size="8.5" letter-spacing="1.2" fill="#C87A55">CLASSICAL · ARM CORTEX-A76</text>
+    <text x="40" y="94" font-family='-apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Helvetica, Arial, sans-serif' font-size="13" font-weight="600" fill="#F2ECE1">Sequential Odometer Search</text>
+    <text x="40" y="111" font-family='-apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" fill="#85786A">1 of 2ᴺ states held per register cycle · b ∈ {0, 1}</text>
 
-    <text x="20" y="130" class="prop-txt">Search Scaling:</text>
-    <rect x="130" y="117" width="65" height="18" fill="#1e293b" class="badge"/>
-    <text x="136" y="130" fill="#f87171" font-family="monospace" font-weight="bold" font-size="11">O(N)</text>
-    <text x="205" y="130" class="prop-txt" fill="#64748b">Exponential Exhaustion</text>
+      <rect x="40" y="126" width="56" height="26" rx="3.5" fill="#151311" stroke="#2A241E" stroke-width="0.9" />
+      <text x="68" y="142.5" text-anchor="middle" font-family='"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace' font-size="9.2" fill="#7E7264">0000</text>
+      <rect x="104" y="126" width="56" height="26" rx="3.5" fill="#151311" stroke="#2A241E" stroke-width="0.9" />
+      <text x="132" y="142.5" text-anchor="middle" font-family='"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace' font-size="9.2" fill="#7E7264">0001</text>
+      <rect x="168" y="126" width="56" height="26" rx="3.5" fill="#151311" stroke="#2A241E" stroke-width="0.9" />
+      <text x="196" y="142.5" text-anchor="middle" font-family='"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace' font-size="9.2" fill="#7E7264">0010</text>
+      <rect x="232" y="126" width="56" height="26" rx="3.5" fill="#151311" stroke="#2A241E" stroke-width="0.9" />
+      <text x="260" y="142.5" text-anchor="middle" font-family='"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace' font-size="9.2" fill="#7E7264">0011</text>
+      <rect x="40" y="159" width="56" height="26" rx="3.5" fill="#151311" stroke="#2A241E" stroke-width="0.9" />
+      <text x="68" y="175.5" text-anchor="middle" font-family='"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace' font-size="9.2" fill="#7E7264">0100</text>
+      <rect x="104" y="159" width="56" height="26" rx="3.5" fill="#151311" stroke="#2A241E" stroke-width="0.9" />
+      <text x="132" y="175.5" text-anchor="middle" font-family='"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace' font-size="9.2" fill="#7E7264">0101</text>
+      <rect x="168" y="159" width="56" height="26" rx="3.5" fill="#151311" stroke="#2A241E" stroke-width="0.9" />
+      <text x="196" y="175.5" text-anchor="middle" font-family='"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace' font-size="9.2" fill="#7E7264">0110</text>
+      <rect x="232" y="159" width="56" height="26" rx="3.5" fill="#151311" stroke="#2A241E" stroke-width="0.9" />
+      <text x="260" y="175.5" text-anchor="middle" font-family='"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace' font-size="9.2" fill="#7E7264">0111</text>
+      <rect x="40" y="192" width="56" height="26" rx="3.5" fill="#151311" stroke="#2A241E" stroke-width="0.9" />
+      <text x="68" y="208.5" text-anchor="middle" font-family='"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace' font-size="9.2" fill="#7E7264">1000</text>
+      <rect x="104" y="192" width="56" height="26" rx="3.5" fill="#151311" stroke="#5C4B38" stroke-width="0.9" />
+      <text x="132" y="208.5" text-anchor="middle" font-family='"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace' font-size="9.2" fill="#E8C792">1001</text>
+      <rect x="168" y="192" width="56" height="26" rx="3.5" fill="#151311" stroke="#2A241E" stroke-width="0.9" />
+      <text x="196" y="208.5" text-anchor="middle" font-family='"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace' font-size="9.2" fill="#7E7264">1010</text>
+      <rect x="232" y="192" width="56" height="26" rx="3.5" fill="#151311" stroke="#2A241E" stroke-width="0.9" />
+      <text x="260" y="208.5" text-anchor="middle" font-family='"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace' font-size="9.2" fill="#7E7264">1011</text>
+      <rect x="40" y="225" width="56" height="26" rx="3.5" fill="#151311" stroke="#2A241E" stroke-width="0.9" />
+      <text x="68" y="241.5" text-anchor="middle" font-family='"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace' font-size="9.2" fill="#7E7264">1100</text>
+      <rect x="104" y="225" width="56" height="26" rx="3.5" fill="#151311" stroke="#2A241E" stroke-width="0.9" />
+      <text x="132" y="241.5" text-anchor="middle" font-family='"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace' font-size="9.2" fill="#7E7264">1101</text>
+      <rect x="168" y="225" width="56" height="26" rx="3.5" fill="#151311" stroke="#2A241E" stroke-width="0.9" />
+      <text x="196" y="241.5" text-anchor="middle" font-family='"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace' font-size="9.2" fill="#7E7264">1110</text>
+      <rect x="232" y="225" width="56" height="26" rx="3.5" fill="#151311" stroke="#2A241E" stroke-width="0.9" />
+      <text x="260" y="241.5" text-anchor="middle" font-family='"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace' font-size="9.2" fill="#7E7264">1111</text>
+
+    <!-- Animated Classical Odometer Scan Cursor -->
+    <rect x="104" y="192" width="56" height="26" rx="3.5" fill="#C87A55" fill-opacity="0.16" stroke="#DDA07E" stroke-width="1.35">
+      <animate attributeName="x" values="40;104;168;232;40;104;168;232;40;104;104;104" dur="9.6s" repeatCount="indefinite" calcMode="discrete" />
+      <animate attributeName="y" values="126;126;126;126;159;159;159;159;192;192;192;192" dur="9.6s" repeatCount="indefinite" calcMode="discrete" />
+    </rect>
+
+    <!-- Classical Footer Spec -->
+    <rect x="40" y="268" width="260" height="62" rx="4" fill="#161311" stroke="#29231E" stroke-width="0.85" />
+    <text x="50" y="285" font-family='"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace' font-size="8.2" fill="#C87A55">C99 BENCHMARK  ·  brute_force.c</text>
+    <text x="50" y="302" font-family='-apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" fill="#B5A898">Target key &quot;AAB8X&quot; (Σ = 36 alphabet)</text>
+    <text x="50" y="318" font-family='"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace' font-size="8" fill="#786B5D">Irreversible Boolean NAND · Linear O(N)</text>
   </g>
 
-  <!-- Central VS Divider -->
-  <line x1="440" y1="20" x2="440" y2="205" stroke="#334155" stroke-width="1.2" stroke-dasharray="3 4"/>
-  <circle cx="440" cy="115" r="14" fill="#0f172a" stroke="#475569" stroke-width="1"/>
-  <text x="440" y="119" fill="#94a3b8" font-family="monospace" font-size="10" font-weight="bold" text-anchor="middle">VS</text>
+  <!-- ======================================================================= -->
+  <!-- CENTER PANEL: BLOCH SPHERE & ENTANGLEMENT (x = 328..536, y = 56..344)   -->
+  <!-- ======================================================================= -->
+  <g>
+    <rect x="328" y="56" width="208" height="288" rx="7" fill="#1B1815" stroke="#332C25" stroke-width="1" />
+    <circle cx="432" cy="196" r="76" fill="url(#blochSheen)" />
+    <text x="432" y="76" text-anchor="middle" font-family='"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace' font-size="8.5" letter-spacing="1.2" fill="#B5A898">UNITARY GEOMETRY</text>
+    <text x="432" y="94" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Helvetica, Arial, sans-serif' font-size="13" font-weight="600" fill="#F2ECE1">Bloch Sphere ℂ²</text>
 
-  <!-- Right: Quantum Column -->
-  <text x="475" y="32" class="sect-title" fill="#f472b6">QUANTUM COMPUTATIONAL PARADIGM</text>
+    <path d="M 370 196 A 62 16 0 0 1 494 196" fill="none" stroke="#453C33" stroke-width="0.9" stroke-dasharray="2.5 2.5" />
+    <ellipse cx="432" cy="196" rx="23" ry="62" fill="none" stroke="#393129" stroke-width="0.8" />
+    <line x1="432" y1="126" x2="432" y2="266" stroke="#4D4236" stroke-width="0.85" stroke-dasharray="2 2.5" />
+    <line x1="364" y1="196" x2="500" y2="196" stroke="#3E352C" stroke-width="0.75" />
+    <circle cx="432" cy="196" r="62" fill="none" stroke="#786A5B" stroke-width="1.15" />
+    <path d="M 370 196 A 62 16 0 0 0 494 196" fill="none" stroke="#9A8A76" stroke-width="1.05" />
 
-  <g transform="translate(460, 46)">
-    <rect width="390" height="150" class="card-q"/>
-    <text x="20" y="30" class="h-name">Superconducting Transmon &amp; Qiskit</text>
-    
-    <text x="20" y="58" class="prop-txt">State Vector:</text>
-    <text x="130" y="58" class="math-txt" fill="#f472b6">|ψ⟩ = α|0⟩ + β|1⟩, |α|²+|β|²=1</text>
-    
-    <text x="20" y="82" class="prop-txt">Physics Base:</text>
-    <text x="130" y="82" class="prop-txt" fill="#e2e8f0">Superposition, Entanglement, Phase</text>
-    
-    <text x="20" y="106" class="prop-txt">Unitary Operators:</text>
-    <text x="130" y="106" class="prop-txt" fill="#e2e8f0">Hadamard (H), Pauli-X, CNOT, QFT</text>
+    <ellipse cx="432" cy="158" rx="44" ry="12.5" fill="none" stroke="#D4A86A" stroke-width="0.75" stroke-opacity="0.32" stroke-dasharray="2 2" />
 
-    <text x="20" y="130" class="prop-txt">Search Scaling:</text>
-    <rect x="130" y="117" width="75" height="18" fill="#2e1065" class="badge"/>
-    <text x="136" y="130" fill="#34d399" font-family="monospace" font-weight="bold" font-size="11">O(√N)</text>
-    <text x="215" y="130" class="prop-txt" fill="#64748b">Grover Quadratic Speedup</text>
+    <path d="M 471.62 163.44 L 471.62 202.74 L 432 196" fill="none" stroke="#8C7B65" stroke-width="0.8" stroke-dasharray="2 2">
+      <animate attributeName="d" values="M 471.62 163.44 L 471.62 202.74 L 432 196;M 461.28 167.33 L 461.28 207.57 L 432 196;M 446.48 169.8 L 446.48 210.64 L 432 196;M 429.48 170.48 L 429.48 211.47 L 432 196;M 412.86 169.26 L 412.86 209.96 L 432 196;M 399.16 166.32 L 399.16 206.31 L 432 196;M 390.45 162.11 L 390.45 201.1 L 432 196;M 388.07 157.28 L 388.07 195.11 L 432 196;M 392.38 152.56 L 392.38 189.26 L 432 196;M 402.72 148.67 L 402.72 184.43 L 432 196;M 417.52 146.2 L 417.52 181.36 L 432 196;M 434.52 145.52 L 434.52 180.53 L 432 196;M 451.14 146.74 L 451.14 182.04 L 432 196;M 464.84 149.68 L 464.84 185.69 L 432 196;M 473.55 153.89 L 473.55 190.9 L 432 196;M 475.93 158.72 L 475.93 196.89 L 432 196;M 471.62 163.44 L 471.62 202.74 L 432 196" dur="11s" repeatCount="indefinite" />
+    </path>
+    <circle cx="471.62" cy="202.74" r="1.8" fill="#9E8C75">
+      <animate attributeName="cx" values="471.62;461.28;446.48;429.48;412.86;399.16;390.45;388.07;392.38;402.72;417.52;434.52;451.14;464.84;473.55;475.93;471.62" dur="11s" repeatCount="indefinite" />
+      <animate attributeName="cy" values="202.74;207.57;210.64;211.47;209.96;206.31;201.1;195.11;189.26;184.43;181.36;180.53;182.04;185.69;190.9;196.89;202.74" dur="11s" repeatCount="indefinite" />
+    </circle>
+
+    <path d="M 432 196 L 471.62 163.44" fill="none" stroke="#E8C792" stroke-width="1.8" stroke-linecap="round">
+      <animate attributeName="d" values="M 432 196 L 471.62 163.44;M 432 196 L 461.28 167.33;M 432 196 L 446.48 169.8;M 432 196 L 429.48 170.48;M 432 196 L 412.86 169.26;M 432 196 L 399.16 166.32;M 432 196 L 390.45 162.11;M 432 196 L 388.07 157.28;M 432 196 L 392.38 152.56;M 432 196 L 402.72 148.67;M 432 196 L 417.52 146.2;M 432 196 L 434.52 145.52;M 432 196 L 451.14 146.74;M 432 196 L 464.84 149.68;M 432 196 L 473.55 153.89;M 432 196 L 475.93 158.72;M 432 196 L 471.62 163.44" dur="11s" repeatCount="indefinite" />
+    </path>
+    <circle cx="432" cy="196" r="2" fill="#B5A898" />
+    <circle cx="471.62" cy="163.44" r="3.2" fill="#F2DEC0" stroke="#1B1815" stroke-width="0.9">
+      <animate attributeName="cx" values="471.62;461.28;446.48;429.48;412.86;399.16;390.45;388.07;392.38;402.72;417.52;434.52;451.14;464.84;473.55;475.93;471.62" dur="11s" repeatCount="indefinite" />
+      <animate attributeName="cy" values="163.44;167.33;169.8;170.48;169.26;166.32;162.11;157.28;152.56;148.67;146.2;145.52;146.74;149.68;153.89;158.72;163.44" dur="11s" repeatCount="indefinite" />
+    </circle>
+
+    <text x="432" y="121" text-anchor="middle" font-family='Georgia, "Times New Roman", Times, serif' font-size="11.5" fill="#F2ECE1">|0⟩</text>
+    <text x="432" y="278" text-anchor="middle" font-family='Georgia, "Times New Roman", Times, serif' font-size="11.5" fill="#F2ECE1">|1⟩</text>
+    <text x="356" y="200" text-anchor="middle" font-family='Georgia, "Times New Roman", Times, serif' font-size="10" fill="#9E8F7E">|+⟩</text>
+    <text x="480" y="146" font-family='Georgia, "Times New Roman", Times, serif' font-style="italic" font-size="11" fill="#E8C792">|ψ⟩</text>
+
+    <rect x="342" y="286" width="180" height="44" rx="4" fill="#161311" stroke="#29231E" stroke-width="0.85" />
+    <text x="432" y="303" text-anchor="middle" font-family='Georgia, "Times New Roman", Times, serif' font-size="10.5" fill="#E8DFD1">|Φ⁺⟩ = (|00⟩ + |11⟩) / √2</text>
+    <text x="432" y="320" text-anchor="middle" font-family='"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace' font-size="7.8" fill="#8A7C6D">Qiskit · Cirq · QASM · Q#</text>
+  </g>
+
+  <!-- ======================================================================= -->
+  <!-- RIGHT PANEL: QUANTUM CIRCUIT & GROVER SPECTRUM (x = 548..936, y=56..344)-->
+  <!-- ======================================================================= -->
+  <g>
+    <rect x="548" y="56" width="388" height="288" rx="7" fill="#1B1815" stroke="#332C25" stroke-width="1" />
+    <text x="564" y="76" font-family='"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace' font-size="8.5" letter-spacing="1.2" fill="#D4A86A">QUANTUM · TRANSMON QPU (2048 SHOTS)</text>
+    <text x="564" y="94" font-family='-apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Helvetica, Arial, sans-serif' font-size="13" font-weight="600" fill="#F2ECE1">4-Qubit Grover Search · |1001⟩ → &quot;CB&quot;</text>
+
+    <!-- 4-Qubit Grover Circuit Sub-Box -->
+    <rect x="564" y="106" width="356" height="96" rx="4" fill="#151311" stroke="#2B251F" stroke-width="0.85" />
+    <g font-family='"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace' font-size="8.2" fill="#9E8F7E">
+      <text x="574" y="125">q₀</text><line x1="590" y1="122" x2="904" y2="122" stroke="#3A322A" stroke-width="0.95" />
+      <text x="574" y="145">q₁</text><line x1="590" y1="142" x2="904" y2="142" stroke="#3A322A" stroke-width="0.95" />
+      <text x="574" y="165">q₂</text><line x1="590" y1="162" x2="904" y2="162" stroke="#3A322A" stroke-width="0.95" />
+      <text x="574" y="185">q₃</text><line x1="590" y1="182" x2="904" y2="182" stroke="#3A322A" stroke-width="0.95" />
+    </g>
+
+    <!-- Coherent Wavefront Sweeping All 4 Qubits -->
+    <line x1="600" y1="114" x2="600" y2="190" stroke="#E8C792" stroke-width="1.6" stroke-opacity="0">
+      <animate attributeName="x1" values="595;595;895;895" keyTimes="0;0.52;0.88;1" dur="8s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1" />
+      <animate attributeName="x2" values="595;595;895;895" keyTimes="0;0.52;0.88;1" dur="8s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1" />
+      <animate attributeName="stroke-opacity" values="0;0;0.7;0" keyTimes="0;0.52;0.70;0.90" dur="8s" repeatCount="indefinite" />
+    </line>
+
+    <g fill="#221D17" stroke="#D4A86A" stroke-width="0.95">
+      <rect x="604" y="114.5" width="15" height="15" rx="2" />
+      <rect x="604" y="134.5" width="15" height="15" rx="2" />
+      <rect x="604" y="154.5" width="15" height="15" rx="2" />
+      <rect x="604" y="174.5" width="15" height="15" rx="2" />
+    </g>
+    <g font-family='Georgia, "Times New Roman", Times, serif' font-size="9.5" fill="#F2ECE1" text-anchor="middle">
+      <text x="611.5" y="125.5">H</text>
+      <text x="611.5" y="145.5">H</text>
+      <text x="611.5" y="165.5">H</text>
+      <text x="611.5" y="185.5">H</text>
+    </g>
+
+    <rect x="640" y="113" width="96" height="78" rx="4" fill="#1D1814" stroke="#B58952" stroke-width="1" />
+    <text x="688" y="146" text-anchor="middle" font-family='Georgia, "Times New Roman", Times, serif' font-size="11" fill="#E8C792">Oracle Uω</text>
+    <text x="688" y="162" text-anchor="middle" font-family='"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace' font-size="7.8" fill="#9E8E7B">f(1001) = −1</text>
+    <text x="688" y="177" text-anchor="middle" font-family='"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace' font-size="7.2" fill="#75685A">X · H-MCX-H · X</text>
+
+    <rect x="754" y="113" width="96" height="78" rx="4" fill="#1D1814" stroke="#8C7B65" stroke-width="1" />
+    <text x="802" y="146" text-anchor="middle" font-family='Georgia, "Times New Roman", Times, serif' font-size="11" fill="#EAE2D6">Diffuser Us</text>
+    <text x="802" y="162" text-anchor="middle" font-family='"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace' font-size="7.8" fill="#9E8E7B">2|s⟩⟨s| − I</text>
+    <text x="802" y="177" text-anchor="middle" font-family='"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace' font-size="7.2" fill="#75685A">k = 1 NISQ iter</text>
+
+    <g fill="#181512" stroke="#6E6153" stroke-width="0.9">
+      <rect x="868" y="114.5" width="20" height="15" rx="2" />
+      <rect x="868" y="134.5" width="20" height="15" rx="2" />
+      <rect x="868" y="154.5" width="20" height="15" rx="2" />
+      <rect x="868" y="174.5" width="20" height="15" rx="2" />
+    </g>
+    <g fill="none" stroke="#D4A86A" stroke-width="0.85">
+      <path d="M 872 126 A 6 5 0 0 1 884 126 M 878 126 L 882 118" />
+      <path d="M 872 146 A 6 5 0 0 1 884 146 M 878 146 L 882 138" />
+      <path d="M 872 166 A 6 5 0 0 1 884 166 M 878 166 L 882 158" />
+      <path d="M 872 186 A 6 5 0 0 1 884 186 M 878 186 L 882 178" />
+    </g>
+
+    <!-- 16-State Amplitude Amplification Histogram Sub-Box -->
+    <rect x="564" y="212" width="356" height="118" rx="4" fill="#151311" stroke="#29231E" stroke-width="0.85" />
+    <text x="576" y="227" font-family='"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace' font-size="8" fill="#8C7E6E">PROBABILITY DISTRIBUTION P(|x⟩)  ·  2⁴ = 16 STATES</text>
+    <line x1="576" y1="298" x2="906" y2="298" stroke="#3B332B" stroke-width="0.75" stroke-dasharray="2 3" />
+    <text x="908" y="295" text-anchor="end" font-family='"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace' font-size="7" fill="#6B5F52">1/16</text>
+
+    <!-- Target Peak Callout -->
+    <text x="770.2" y="243" text-anchor="middle" font-family='"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace' font-size="8.4" font-weight="600" fill="#F0D5A8">
+      |1001⟩ = &quot;CB&quot;
+      <animate attributeName="opacity" values="1;1;0.25;1;1" keyTimes="0;0.45;0.68;0.88;1" dur="8s" repeatCount="indefinite" />
+    </text>
+
+      <rect x="580" y="311.2" width="11.5" height="4.8" rx="1.5" fill="#4B4136" opacity="0.8">
+        <animate attributeName="height" values="4.8;4.8;18;4.8;4.8" keyTimes="0;0.45;0.68;0.88;1" dur="8s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.22 1 0.36 1;0.4 0 0.2 1" />
+        <animate attributeName="y" values="311.2;311.2;298;311.2;311.2" keyTimes="0;0.45;0.68;0.88;1" dur="8s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.22 1 0.36 1;0.4 0 0.2 1" />
+      </rect>
+      <rect x="600.5" y="310.1" width="11.5" height="5.9" rx="1.5" fill="#4B4136" opacity="0.8">
+        <animate attributeName="height" values="5.9;5.9;18;5.9;5.9" keyTimes="0;0.45;0.68;0.88;1" dur="8s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.22 1 0.36 1;0.4 0 0.2 1" />
+        <animate attributeName="y" values="310.1;310.1;298;310.1;310.1" keyTimes="0;0.45;0.68;0.88;1" dur="8s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.22 1 0.36 1;0.4 0 0.2 1" />
+      </rect>
+      <rect x="621" y="309" width="11.5" height="7" rx="1.5" fill="#4B4136" opacity="0.8">
+        <animate attributeName="height" values="7;7;18;7;7" keyTimes="0;0.45;0.68;0.88;1" dur="8s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.22 1 0.36 1;0.4 0 0.2 1" />
+        <animate attributeName="y" values="309;309;298;309;309" keyTimes="0;0.45;0.68;0.88;1" dur="8s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.22 1 0.36 1;0.4 0 0.2 1" />
+      </rect>
+      <rect x="641.5" y="311.2" width="11.5" height="4.8" rx="1.5" fill="#4B4136" opacity="0.8">
+        <animate attributeName="height" values="4.8;4.8;18;4.8;4.8" keyTimes="0;0.45;0.68;0.88;1" dur="8s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.22 1 0.36 1;0.4 0 0.2 1" />
+        <animate attributeName="y" values="311.2;311.2;298;311.2;311.2" keyTimes="0;0.45;0.68;0.88;1" dur="8s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.22 1 0.36 1;0.4 0 0.2 1" />
+      </rect>
+      <rect x="662" y="310.1" width="11.5" height="5.9" rx="1.5" fill="#4B4136" opacity="0.8">
+        <animate attributeName="height" values="5.9;5.9;18;5.9;5.9" keyTimes="0;0.45;0.68;0.88;1" dur="8s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.22 1 0.36 1;0.4 0 0.2 1" />
+        <animate attributeName="y" values="310.1;310.1;298;310.1;310.1" keyTimes="0;0.45;0.68;0.88;1" dur="8s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.22 1 0.36 1;0.4 0 0.2 1" />
+      </rect>
+      <rect x="682.5" y="309" width="11.5" height="7" rx="1.5" fill="#4B4136" opacity="0.8">
+        <animate attributeName="height" values="7;7;18;7;7" keyTimes="0;0.45;0.68;0.88;1" dur="8s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.22 1 0.36 1;0.4 0 0.2 1" />
+        <animate attributeName="y" values="309;309;298;309;309" keyTimes="0;0.45;0.68;0.88;1" dur="8s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.22 1 0.36 1;0.4 0 0.2 1" />
+      </rect>
+      <rect x="703" y="311.2" width="11.5" height="4.8" rx="1.5" fill="#4B4136" opacity="0.8">
+        <animate attributeName="height" values="4.8;4.8;18;4.8;4.8" keyTimes="0;0.45;0.68;0.88;1" dur="8s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.22 1 0.36 1;0.4 0 0.2 1" />
+        <animate attributeName="y" values="311.2;311.2;298;311.2;311.2" keyTimes="0;0.45;0.68;0.88;1" dur="8s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.22 1 0.36 1;0.4 0 0.2 1" />
+      </rect>
+      <rect x="723.5" y="310.1" width="11.5" height="5.9" rx="1.5" fill="#4B4136" opacity="0.8">
+        <animate attributeName="height" values="5.9;5.9;18;5.9;5.9" keyTimes="0;0.45;0.68;0.88;1" dur="8s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.22 1 0.36 1;0.4 0 0.2 1" />
+        <animate attributeName="y" values="310.1;310.1;298;310.1;310.1" keyTimes="0;0.45;0.68;0.88;1" dur="8s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.22 1 0.36 1;0.4 0 0.2 1" />
+      </rect>
+      <rect x="744" y="309" width="11.5" height="7" rx="1.5" fill="#4B4136" opacity="0.8">
+        <animate attributeName="height" values="7;7;18;7;7" keyTimes="0;0.45;0.68;0.88;1" dur="8s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.22 1 0.36 1;0.4 0 0.2 1" />
+        <animate attributeName="y" values="309;309;298;309;309" keyTimes="0;0.45;0.68;0.88;1" dur="8s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.22 1 0.36 1;0.4 0 0.2 1" />
+      </rect>
+      <rect x="764.5" y="250" width="11.5" height="66" rx="1.8" fill="url(#groverGold)">
+        <animate attributeName="height" values="66;66;18;66;66" keyTimes="0;0.45;0.68;0.88;1" dur="8s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.22 1 0.36 1;0.4 0 0.2 1" />
+        <animate attributeName="y" values="250;250;298;250;250" keyTimes="0;0.45;0.68;0.88;1" dur="8s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.22 1 0.36 1;0.4 0 0.2 1" />
+      </rect>
+      <rect x="785" y="310.1" width="11.5" height="5.9" rx="1.5" fill="#4B4136" opacity="0.8">
+        <animate attributeName="height" values="5.9;5.9;18;5.9;5.9" keyTimes="0;0.45;0.68;0.88;1" dur="8s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.22 1 0.36 1;0.4 0 0.2 1" />
+        <animate attributeName="y" values="310.1;310.1;298;310.1;310.1" keyTimes="0;0.45;0.68;0.88;1" dur="8s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.22 1 0.36 1;0.4 0 0.2 1" />
+      </rect>
+      <rect x="805.5" y="309" width="11.5" height="7" rx="1.5" fill="#4B4136" opacity="0.8">
+        <animate attributeName="height" values="7;7;18;7;7" keyTimes="0;0.45;0.68;0.88;1" dur="8s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.22 1 0.36 1;0.4 0 0.2 1" />
+        <animate attributeName="y" values="309;309;298;309;309" keyTimes="0;0.45;0.68;0.88;1" dur="8s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.22 1 0.36 1;0.4 0 0.2 1" />
+      </rect>
+      <rect x="826" y="311.2" width="11.5" height="4.8" rx="1.5" fill="#4B4136" opacity="0.8">
+        <animate attributeName="height" values="4.8;4.8;18;4.8;4.8" keyTimes="0;0.45;0.68;0.88;1" dur="8s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.22 1 0.36 1;0.4 0 0.2 1" />
+        <animate attributeName="y" values="311.2;311.2;298;311.2;311.2" keyTimes="0;0.45;0.68;0.88;1" dur="8s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.22 1 0.36 1;0.4 0 0.2 1" />
+      </rect>
+      <rect x="846.5" y="310.1" width="11.5" height="5.9" rx="1.5" fill="#4B4136" opacity="0.8">
+        <animate attributeName="height" values="5.9;5.9;18;5.9;5.9" keyTimes="0;0.45;0.68;0.88;1" dur="8s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.22 1 0.36 1;0.4 0 0.2 1" />
+        <animate attributeName="y" values="310.1;310.1;298;310.1;310.1" keyTimes="0;0.45;0.68;0.88;1" dur="8s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.22 1 0.36 1;0.4 0 0.2 1" />
+      </rect>
+      <rect x="867" y="309" width="11.5" height="7" rx="1.5" fill="#4B4136" opacity="0.8">
+        <animate attributeName="height" values="7;7;18;7;7" keyTimes="0;0.45;0.68;0.88;1" dur="8s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.22 1 0.36 1;0.4 0 0.2 1" />
+        <animate attributeName="y" values="309;309;298;309;309" keyTimes="0;0.45;0.68;0.88;1" dur="8s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.22 1 0.36 1;0.4 0 0.2 1" />
+      </rect>
+      <rect x="887.5" y="311.2" width="11.5" height="4.8" rx="1.5" fill="#4B4136" opacity="0.8">
+        <animate attributeName="height" values="4.8;4.8;18;4.8;4.8" keyTimes="0;0.45;0.68;0.88;1" dur="8s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.22 1 0.36 1;0.4 0 0.2 1" />
+        <animate attributeName="y" values="311.2;311.2;298;311.2;311.2" keyTimes="0;0.45;0.68;0.88;1" dur="8s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.22 1 0.36 1;0.4 0 0.2 1" />
+      </rect>
+
+    <line x1="576" y1="316" x2="906" y2="316" stroke="#473E34" stroke-width="0.9" />
+    <text x="586" y="326" text-anchor="middle" font-family='"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace' font-size="7.2" fill="#6F6356">|0000⟩</text>
+    <text x="770.2" y="326" text-anchor="middle" font-family='"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace' font-size="7.5" fill="#D4A86A">|1001⟩</text>
+    <text x="893" y="326" text-anchor="middle" font-family='"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace' font-size="7.2" fill="#6F6356">|1111⟩</text>
+  </g>
+
+  <!-- ======================================================================= -->
+  <!-- BOTTOM STRIP: ASYMPTOTIC SCALING & ARCHITECTURAL CONTRASTS (y=356..444) -->
+  <!-- ======================================================================= -->
+  <rect x="24" y="356" width="912" height="88" rx="7" fill="#191613" stroke="#2E2822" stroke-width="1" />
+
+  <g>
+    <line x1="48" y1="372" x2="48" y2="432" stroke="#4A4035" stroke-width="0.9" />
+    <line x1="48" y1="432" x2="200" y2="432" stroke="#4A4035" stroke-width="0.9" />
+    <text x="44" y="377" text-anchor="end" font-family='Georgia, "Times New Roman", Times, serif' font-style="italic" font-size="8.5" fill="#7D7062">T</text>
+    <text x="206" y="435" font-family='Georgia, "Times New Roman", Times, serif' font-style="italic" font-size="8.5" fill="#7D7062">N</text>
+
+    <path d="M 48.0 432.0 L 200.0 376.0" fill="none" stroke="#C87A55" stroke-width="1.35" stroke-dasharray="3 2" />
+    <path d="M 48 432 L 52.75 425.86 L 57.5 423.32 L 62.25 421.37 L 67 419.72 L 71.75 418.28 L 76.5 416.97 L 81.25 415.76 L 86 414.64 L 90.75 413.59 L 95.5 412.59 L 100.25 411.64 L 105 410.74 L 109.75 409.87 L 114.5 409.03 L 119.25 408.23 L 124 407.45 L 128.75 406.69 L 133.5 405.96 L 138.25 405.25 L 143 404.55 L 147.75 403.87 L 152.5 403.21 L 157.25 402.56 L 162 401.93 L 166.75 401.31 L 171.5 400.7 L 176.25 400.11 L 181 399.52 L 185.75 398.95 L 190.5 398.38 L 195.25 397.83 L 200 397.28" fill="none" stroke="#D4A86A" stroke-width="1.6" />
+    <path d="M 48 432 L 52.75 430.02 L 57.5 428.58 L 62.25 427.45 L 67 426.52 L 71.75 425.72 L 76.5 425.03 L 81.25 424.42 L 86 423.87 L 90.75 423.38 L 95.5 422.92 L 100.25 422.5 L 105 422.12 L 109.75 421.75 L 114.5 421.41 L 119.25 421.1 L 124 420.8 L 128.75 420.51 L 133.5 420.24 L 138.25 419.98 L 143 419.74 L 147.75 419.5 L 152.5 419.28 L 157.25 419.06 L 162 418.86 L 166.75 418.66 L 171.5 418.47 L 176.25 418.28 L 181 418.1 L 185.75 417.93 L 190.5 417.76 L 195.25 417.6 L 200 417.44" fill="none" stroke="#EAE2D6" stroke-width="1.2" opacity="0.85" />
+
+    <line x1="222" y1="382" x2="238" y2="382" stroke="#C87A55" stroke-width="1.5" stroke-dasharray="3 2" />
+    <text x="244" y="385" font-family='"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace' font-size="8.2" fill="#B5A898">Classical  O(N)</text>
+
+    <line x1="222" y1="402" x2="238" y2="402" stroke="#D4A86A" stroke-width="1.7" />
+    <text x="244" y="405" font-family='"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace' font-size="8.2" fill="#E8C792">Grover     O(√N)</text>
+
+    <line x1="222" y1="422" x2="238" y2="422" stroke="#EAE2D6" stroke-width="1.3" />
+    <text x="244" y="425" font-family='"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace' font-size="8.2" fill="#D5CCC0">Shor       O((log N)³)</text>
+  </g>
+
+  <line x1="382" y1="368" x2="382" y2="432" stroke="#2B251F" stroke-width="1" />
+
+  <g>
+    <text x="398" y="378" font-family='"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace' font-size="8" letter-spacing="1" fill="#8A7C6D">PHYSICAL SUBSTRATE</text>
+    <text x="398" y="397" font-family='-apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Helvetica, Arial, sans-serif' font-size="10" fill="#C87A55">Silicon CMOS MOSFET (&gt;3 nm)</text>
+    <text x="398" y="416" font-family='-apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Helvetica, Arial, sans-serif' font-size="10" fill="#E8C792">Transmon Josephson (~15 mK)</text>
+    <text x="398" y="432" font-family='"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace' font-size="7.8" fill="#6E6255">Cryogenic microwave pulses</text>
+
+    <line x1="576" y1="368" x2="576" y2="432" stroke="#2B251F" stroke-width="1" />
+
+    <text x="592" y="378" font-family='"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace' font-size="8" letter-spacing="1" fill="#8A7C6D">ALGEBRA &amp; REVERSIBILITY</text>
+    <text x="592" y="397" font-family='-apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Helvetica, Arial, sans-serif' font-size="10" fill="#C87A55">Irreversible Boolean Logic</text>
+    <text x="592" y="416" font-family='-apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Helvetica, Arial, sans-serif' font-size="10" fill="#E8C792">Unitary Hilbert Operators</text>
+    <text x="592" y="432" font-family='"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace' font-size="7.8" fill="#6E6255">H, Pauli-(X,Y,Z), CNOT, MCX</text>
+
+    <line x1="756" y1="368" x2="756" y2="432" stroke="#2B251F" stroke-width="1" />
+
+    <text x="772" y="378" font-family='"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace' font-size="8" letter-spacing="1" fill="#8A7C6D">EMPIRICAL VERIFICATION</text>
+    <text x="772" y="397" font-family='-apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Helvetica, Arial, sans-serif' font-size="10" fill="#C87A55">ARM / C99 Local Execution</text>
+    <text x="772" y="416" font-family='-apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Helvetica, Arial, sans-serif' font-size="10" fill="#E8C792">IBM Quantum Runtime QPU</text>
+    <text x="772" y="432" font-family='"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace' font-size="7.8" fill="#6E6255">Transpiled opt=3 · RSA-2048</text>
   </g>
 </svg>

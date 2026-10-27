@@ -31,11 +31,11 @@ This research work investigates and compares two contrasting paradigms of comput
 
 The Treball De Recerca (TdR 1r - 2n BAT) couples deep theoretical derivations with physical experimental implementations:
 
-<img src="TdR_assets/readme_assets/rel-24-30.svg" alt="Node" height="18" align="absmiddle" /> **Classical Architecture & Robotics:** Deep architectural exploration of the ARM Cortex-A76 microarchitecture (Raspberry Pi 5), comparing RISC load-store execution with x86-64 CISC instruction decoding, von Neumann memory bottlenecks, and transistor physics approaching atomic scaling limits (quantum tunneling below 3 nm). A complete autonomous robotic platform was designed and fabricated to solve the Milton Bradley *Simon* game in real time, featuring overhead computer vision (HSV thresholding via OpenCV), an asynchronous multi-threaded Flask orchestration daemon, PCA9685 12-bit PWM servo actuation over I2C, and a cross-platform Flutter control dashboard.
+<img src="TdR_assets/readme_assets/glyph_classical.svg" alt="Classical" height="18" align="absmiddle" /> **Classical Architecture & Robotics:** Deep architectural exploration of the ARM Cortex-A76 microarchitecture (Raspberry Pi 5), comparing RISC load-store execution with x86-64 CISC instruction decoding, von Neumann memory bottlenecks, and transistor physics approaching atomic scaling limits (quantum tunneling below 3 nm). A complete autonomous robotic platform was designed and fabricated to solve the Milton Bradley *Simon* game in real time, featuring overhead computer vision (HSV thresholding via OpenCV), an asynchronous multi-threaded Flask orchestration daemon, PCA9685 12-bit PWM servo actuation over I2C, and a cross-platform Flutter control dashboard.
 
-<img src="TdR_assets/readme_assets/rel-24-30.svg" alt="Node" height="18" align="absmiddle" /> **Quantum Information & Algorithmic Supremacy:** Rigorous formulation of quantum states in Dirac notation, qubit representations on the Bloch sphere, unitary transformation matrices (Hadamard, Pauli-$X$, CNOT), and physical hardware implementations (superconducting transmon vs. topological Majorana qubits). Maximally entangled Bell states $\vert\Phi^+\rangle$ were benchmarked across four major quantum frameworks: **IBM Qiskit**, **Google Cirq**, **OpenQASM**, and **Microsoft Q#**. Algorithmic speedup was empirically verified by comparing classical brute-force decryption in compiled C ($\mathcal{O}(N)$) against Grover's quantum search ($\mathcal{O}(\sqrt{N})$), alongside theoretical cryptanalysis of Shor's algorithm against RSA-2048.
+<img src="TdR_assets/readme_assets/glyph_quantum.svg" alt="Quantum" height="18" align="absmiddle" /> **Quantum Information & Algorithmic Supremacy:** Rigorous formulation of quantum states in Dirac notation, qubit representations on the Bloch sphere, unitary transformation matrices (Hadamard, Pauli-$X$, CNOT), and physical hardware implementations (superconducting transmon vs. topological Majorana qubits). Maximally entangled Bell states $\vert\Phi^+\rangle$ were benchmarked across four major quantum frameworks: **IBM Qiskit**, **Google Cirq**, **OpenQASM**, and **Microsoft Q#**. Algorithmic speedup was empirically verified by comparing classical brute-force decryption in compiled C ($\mathcal{O}(N)$) against Grover's quantum search ($\mathcal{O}(\sqrt{N})$), alongside theoretical cryptanalysis of Shor's algorithm against RSA-2048.
 
-<img src="TdR_assets/readme_assets/rel-24-30.svg" alt="Node" height="18" align="absmiddle" /> **Auxiliary Scientific Computing Tools:** Development of dedicated utility suites including a vector-based QR Code Studio supporting high error correction and logo embedding, an automated web-based APA 7th edition citation engine, and LaTeX-driven 3D electron probability density wave function visualizations for the Hydrogen atom.
+<img src="TdR_assets/readme_assets/glyph_wavefunction.svg" alt="Tools" height="18" align="absmiddle" /> **Auxiliary Scientific Computing Tools:** Development of dedicated utility suites including a vector-based QR Code Studio supporting high error correction and logo embedding, an automated web-based APA 7th edition citation engine, and LaTeX-driven 3D electron probability density wave function visualizations for the Hydrogen atom.
 
 <div align="center">
   <img src="TdR_assets/readme_assets/divider.svg" alt="Divider" width="100%" />
@@ -81,24 +81,24 @@ The autonomous machine operates on a closed-loop perception, decision, and actua
 
 ### Technical Subsystems
 
-<img src="TdR_assets/readme_assets/rel-25-10.svg" alt="Node" height="18" align="absmiddle" /> **Perception Pipeline (Computer Vision):**
+<img src="TdR_assets/readme_assets/glyph_kinematic.svg" alt="Subsystem" height="18" align="absmiddle" /> **Perception Pipeline (Computer Vision):**
 
 - An overhead camera captures frames at 30 FPS under calibrated illumination.
 - OpenCV processes frames in HSV color space to eliminate specular highlights and environmental reflection artifacts.
 - Region of Interest (ROI) bounding boxes isolate the four quadrants: Green (`Verd`), Red (`Vermell`), Yellow (`Groc`), and Blue (`Blau`).
 - A temporal brightness hysteresis filter suppresses false triggers, debouncing game blink pulses and tracking active sequence transitions.
 
-<img src="TdR_assets/readme_assets/rel-25-10.svg" alt="Node" height="18" align="absmiddle" /> **Orchestration & State Machine:**
+<img src="TdR_assets/readme_assets/glyph_kinematic.svg" alt="Subsystem" height="18" align="absmiddle" /> **Orchestration & State Machine:**
 
 - Multi-threaded Python server (`simon.py`) maintaining game state, sequence memory buffers, and operational locks.
 - Exposes RESTful JSON endpoints (`/get_estat`, `/actuar`, `/reiniciar`) and Server-Sent Events (SSE) for low-latency client telemetry.
 
-<img src="TdR_assets/readme_assets/rel-25-10.svg" alt="Node" height="18" align="absmiddle" /> **Physical Actuation (PWM Servo Kinematics):**
+<img src="TdR_assets/readme_assets/glyph_kinematic.svg" alt="Subsystem" height="18" align="absmiddle" /> **Physical Actuation (PWM Servo Kinematics):**
 
 - An Adafruit PCA9685 16-channel 12-bit PWM driver communicates with the Raspberry Pi over I2C (`0x40`) at a 50 Hz refresh frequency.
 - High-torque digital servos mounted on the custom vertical gantry are calibrated across precise strike angles and neutral clearance positions (0.3s strike debounce) to physically depress the rubber-dome game buttons.
 
-<img src="TdR_assets/readme_assets/rel-25-10.svg" alt="Node" height="18" align="absmiddle" /> **Cross-Platform Telemetry Client:**
+<img src="TdR_assets/readme_assets/glyph_kinematic.svg" alt="Subsystem" height="18" align="absmiddle" /> **Cross-Platform Telemetry Client:**
 
 - Flutter application (`simon_app`) providing real-time camera stream visualizers, dynamic IP network binding, sequence telemetry, and manual actuator calibration triggers.
 
@@ -127,7 +127,7 @@ The physical embodiment consists of a precision-machined vertical cantilever gan
 
 The autonomous machine features full remote observability and control through dual web and mobile telemetry interfaces:
 
-<img src="TdR_assets/readme_assets/rel-26-10.svg" alt="Node" height="18" align="absmiddle" /> **Real-Time Web Telemetry & Computer Vision Dashboard**
+<img src="TdR_assets/readme_assets/glyph_telemetry.svg" alt="Telemetry" height="18" align="absmiddle" /> **Real-Time Web Telemetry & Computer Vision Dashboard**
 
 A responsive dashboard hosted on the embedded Flask server streams real-time OpenCV HSV threshold masks, live quadrant activation percentages, and state transitions over the local network:
 
@@ -138,7 +138,7 @@ A responsive dashboard hosted on the embedded Flask server streams real-time Ope
   </p>
 </div>
 
-<img src="TdR_assets/readme_assets/rel-26-10.svg" alt="Node" height="18" align="absmiddle" /> **Cross-Platform Mobile Telemetry (Flutter)**
+<img src="TdR_assets/readme_assets/glyph_telemetry.svg" alt="Telemetry" height="18" align="absmiddle" /> **Cross-Platform Mobile Telemetry (Flutter)**
 
 A native mobile client developed with Flutter (`simon_app`) interfaces with the robot over asynchronous HTTP REST streams, providing mobile monitoring and manual override capabilities:
 
@@ -178,22 +178,22 @@ Maximally entangled Bell states (EPR pairs) were constructed and evaluated acros
 $$\vert\Phi^+\rangle = \frac{1}{\sqrt{2}}(\vert 00\rangle + \vert 11\rangle)$$
 
 <p align="left">
-  <img src="TdR_assets/readme_assets/rel-27-10.svg" alt="Node" height="20" />
+  <img src="TdR_assets/readme_assets/glyph_bell_pair.svg" alt="Bell Pair" height="20" align="absmiddle" />
   <strong>IBM Qiskit (<code>qiskit</code>):</strong> Evaluated on IBM Aer simulator using statevector and QASM backends with measurement shot distributions.
 </p>
 
 <p align="left">
-  <img src="TdR_assets/readme_assets/rel-27-10.svg" alt="Node" height="20" />
+  <img src="TdR_assets/readme_assets/glyph_bell_pair.svg" alt="Bell Pair" height="20" align="absmiddle" />
   <strong>Google Cirq (<code>cirq</code>):</strong> Circuit synthesis with Moment-based unitary schedules and density matrix simulation.
 </p>
 
 <p align="left">
-  <img src="TdR_assets/readme_assets/rel-27-10.svg" alt="Node" height="20" />
+  <img src="TdR_assets/readme_assets/glyph_bell_pair.svg" alt="Bell Pair" height="20" align="absmiddle" />
   <strong>OpenQASM 2.0 / 3.0 (<code>.qasm</code>):</strong> Hardware-agnostic intermediate representation defining qubit allocation, gate application, and classical register collapse.
 </p>
 
 <p align="left">
-  <img src="TdR_assets/readme_assets/rel-27-10.svg" alt="Node" height="20" />
+  <img src="TdR_assets/readme_assets/glyph_bell_pair.svg" alt="Bell Pair" height="20" align="absmiddle" />
   <strong>Microsoft Q# (<code>.qs</code>):</strong> Operation-oriented quantum programming utilizing the Microsoft Quantum Development Kit.
 </p>
 
@@ -213,13 +213,13 @@ The codebase is organized in mirrored bilingual directories (`ca/` for Catalan, 
 ├── run.sh                                   # Unified interactive execution manager
 ├── TdR_assets/                              # Research assets, photographic gallery, and diagrams
 │   ├── Imatge-*.jpg/png                     # Hardware build & telemetry interface gallery
-│   ├── readme_assets/                       # Vector diagrams, badges, and media
-│   │   ├── divider.svg                      # Cybernetic section divider
-│   │   ├── hero_badges.svg                  # Metadata badge bar
-│   │   ├── simon_architecture.svg           # Simon robotics pipeline SVG
-│   │   ├── quantum_pipeline.svg             # Quantum vs Classical comparison SVG
+│   ├── readme_assets/                       # Bespoke animated vector plates, glyphs, and media
+│   │   ├── hero_badges.svg                  # Classical-to-quantum wavepacket & specification plate
+│   │   ├── divider.svg                      # Minimalist interferometric section divider
+│   │   ├── simon_architecture.svg           # Closed-loop Simon perception & PWM kinematics SVG
+│   │   ├── quantum_pipeline.svg             # Silicon determinism vs. Grover Hilbert amplification SVG
 │   │   ├── simon_video_card.png             # YouTube demonstration preview card
-│   │   └── rel-*.svg                        # Animated circuit trace connectors
+│   │   └── glyph_*.svg / step_*.svg         # Animated domain micro-glyphs and step markers
 │   └── scratch/                             # Design drafts and test badges
 │
 ├── ca/                                      # Catalan Workspace (Memòria i Codi en Català)
@@ -283,7 +283,7 @@ The codebase is organized in mirrored bilingual directories (`ca/` for Catalan, 
 
 ## Auxiliary Software Engineering Tools
 
-<img src="TdR_assets/readme_assets/rel-28-00.svg" alt="Node" height="18" align="absmiddle" /> **QR Studio (Vector QR Code Suite)**
+<img src="TdR_assets/readme_assets/glyph_wavefunction.svg" alt="Tool" height="18" align="absmiddle" /> **QR Studio (Vector QR Code Suite)**
 
 A complete client-side application for generating high-resolution vector and canvas QR codes. Built with custom styling algorithms allowing:
 - Real-time error correction level selection (L 7%, M 15%, Q 25%, H 30%).
@@ -293,13 +293,13 @@ A complete client-side application for generating high-resolution vector and can
 - Direct vector export to scalable SVG and high-DPI raster PNG.
 - Deployed in both Catalan (`ca/Càlculs i Eines Auxiliars/Generador_QR/`) and English (`en/Auxiliary Calculations and Tools/QR_Code_Generator/`).
 
-<img src="TdR_assets/readme_assets/rel-28-00.svg" alt="Node" height="18" align="absmiddle" /> **APA Citation Generator**
+<img src="TdR_assets/readme_assets/glyph_wavefunction.svg" alt="Tool" height="18" align="absmiddle" /> **APA Citation Generator**
 
 An automated, client-side web utility conforming to the American Psychological Association (APA) 7th Edition style guide:
 - Dynamic field adaptation for Books, Academic Journals, Web Articles, and Conference Proceedings.
 - Live formatted preview with hanging indent formatting and instant clipboard copy.
 
-<img src="TdR_assets/readme_assets/rel-28-00.svg" alt="Node" height="18" align="absmiddle" /> **Continuous Probability Density Wave Function Projection**
+<img src="TdR_assets/readme_assets/glyph_wavefunction.svg" alt="Tool" height="18" align="absmiddle" /> **Continuous Probability Density Wave Function Projection**
 
 A mathematical LaTeX and TikZ projection computing and visualizing the radial probability distribution $P(r) = r^2 \vert R_{nl}(r)\vert^2$ of the Hydrogen atom ground and excited states ($1s, 2s, 2p$).
 
@@ -337,20 +337,20 @@ To replicate the physical robotics apparatus:
 
 The repository provides a single interactive terminal launcher (`run.sh`) that manages environments, runs benchmarks, starts server processes, and launches web tools.
 
-<img src="TdR_assets/readme_assets/rel-29-01.svg" alt="Step" height="18" align="absmiddle" /> **Clone the Repository**
+<img src="TdR_assets/readme_assets/step_01.svg" alt="Step 01" height="18" align="absmiddle" /> **Clone the Repository**
 
 ```bash
 git clone https://github.com/RaulSalasSahuquillo/algorithms-and-architectures-arm-to-quantum.git
 cd algorithms-and-architectures-arm-to-quantum
 ```
 
-<img src="TdR_assets/readme_assets/rel-29-01.svg" alt="Step" height="18" align="absmiddle" /> **Install System & Python Dependencies**
+<img src="TdR_assets/readme_assets/step_02.svg" alt="Step 02" height="18" align="absmiddle" /> **Install System & Python Dependencies**
 
 ```bash
 pip install -r requirements.txt
 ```
 
-<img src="TdR_assets/readme_assets/rel-29-01.svg" alt="Step" height="18" align="absmiddle" /> **Launch the Interactive Dashboard**
+<img src="TdR_assets/readme_assets/step_03.svg" alt="Step 03" height="18" align="absmiddle" /> **Launch the Interactive Dashboard**
 
 ```bash
 chmod +x run.sh
@@ -360,27 +360,27 @@ chmod +x run.sh
 The interactive runner prompts for language selection (Catalan or English) and provides direct execution menus:
 
 <p align="left">
-  <img src="TdR_assets/readme_assets/rel-30-30.svg" alt="Node" height="18" />
+  <img src="TdR_assets/readme_assets/glyph_prompt.svg" alt="Menu" height="18" align="absmiddle" />
   <strong>Quantum Computing:</strong> Brute force simulations and Bell state verifications (IBM Qiskit and Google Cirq).
 </p>
 
 <p align="left">
-  <img src="TdR_assets/readme_assets/rel-30-30.svg" alt="Node" height="18" />
+  <img src="TdR_assets/readme_assets/glyph_prompt.svg" alt="Menu" height="18" align="absmiddle" />
   <strong>Classical Computing:</strong> Classical C99 benchmarks and byte conversion tools.
 </p>
 
 <p align="left">
-  <img src="TdR_assets/readme_assets/rel-30-30.svg" alt="Node" height="18" />
+  <img src="TdR_assets/readme_assets/glyph_prompt.svg" alt="Menu" height="18" align="absmiddle" />
   <strong>Autonomous Robotics:</strong> Simon Flask daemon and servo diagnostic routines.
 </p>
 
 <p align="left">
-  <img src="TdR_assets/readme_assets/rel-30-30.svg" alt="Node" height="18" />
+  <img src="TdR_assets/readme_assets/glyph_prompt.svg" alt="Menu" height="18" align="absmiddle" />
   <strong>Auxiliary Scientific Web Tools:</strong> Local HTTP servers for QR Studio and APA Citation Engine.
 </p>
 
 <p align="left">
-  <img src="TdR_assets/readme_assets/rel-30-30.svg" alt="Node" height="18" />
+  <img src="TdR_assets/readme_assets/glyph_prompt.svg" alt="Menu" height="18" align="absmiddle" />
   <strong>Academic Monographs:</strong> Direct viewing of the complete 200-page research documents.
 </p>
 
