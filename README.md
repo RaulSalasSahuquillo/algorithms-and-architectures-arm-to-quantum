@@ -33,7 +33,7 @@ The Treball De Recerca (TdR 1r - 2n BAT) couples deep theoretical derivations wi
 
 <img src="TdR_assets/readme_assets/glyph_classical.svg" alt="Classical" height="18" align="absmiddle" /> **Classical Architecture & Robotics:** Deep architectural exploration of the ARM Cortex-A76 microarchitecture (Raspberry Pi 5), comparing RISC load-store execution with x86-64 CISC instruction decoding, von Neumann memory bottlenecks, and transistor physics approaching atomic scaling limits (quantum tunneling below 3 nm). A complete autonomous robotic platform was designed and fabricated to solve the Milton Bradley *Simon* game in real time, featuring overhead computer vision (HSV thresholding via OpenCV), an asynchronous multi-threaded Flask orchestration daemon, PCA9685 12-bit PWM servo actuation over I2C, and a cross-platform Flutter control dashboard.
 
-<img src="TdR_assets/readme_assets/glyph_quantum.svg" alt="Quantum" height="18" align="absmiddle" /> **Quantum Information & Algorithmic Supremacy:** Rigorous formulation of quantum states in Dirac notation, qubit representations on the Bloch sphere, unitary transformation matrices (Hadamard, Pauli-$X$, CNOT), and physical hardware implementations (superconducting transmon vs. topological Majorana qubits). Maximally entangled Bell states $\vert\Phi^+\rangle$ were benchmarked across four major quantum frameworks: **IBM Qiskit**, **Google Cirq**, **OpenQASM**, and **Microsoft Q#**. Algorithmic speedup was empirically verified by comparing classical brute-force decryption in compiled C ($\mathcal{O}(N)$) against Grover's quantum search ($\mathcal{O}(\sqrt{N})$), alongside theoretical cryptanalysis of Shor's algorithm against RSA-2048.
+<img src="TdR_assets/readme_assets/glyph_quantum.svg" alt="Quantum" height="18" align="absmiddle" /> **Quantum Information & Algorithmic Supremacy:** Rigorous formulation of quantum states in Dirac notation, qubit representations on the Bloch sphere, unitary transformation matrices (Hadamard, Pauli-$`X`$, CNOT), and physical hardware implementations (superconducting transmon vs. topological Majorana qubits). Maximally entangled Bell states $\vert\Phi^+\rangle$ were benchmarked across four major quantum frameworks: **IBM Qiskit**, **Google Cirq**, **OpenQASM**, and **Microsoft Q#**. Algorithmic speedup was empirically verified by comparing classical brute-force decryption in compiled C ($`\mathcal{O}(N)`$) against Grover's quantum search ($`\mathcal{O}(\sqrt{N})`$), alongside theoretical cryptanalysis of Shor's algorithm against RSA-2048.
 
 <img src="TdR_assets/readme_assets/glyph_wavefunction.svg" alt="Tools" height="18" align="absmiddle" /> **Auxiliary Scientific Computing Tools:** Development of dedicated utility suites including a vector-based QR Code Studio supporting high error correction and logo embedding, an automated web-based APA 7th edition citation engine, and LaTeX-driven 3D electron probability density wave function visualizations for the Hydrogen atom.
 
@@ -163,7 +163,7 @@ The Treball De Recerca (TdR 1r - 2n BAT) develops the algebraic and physical dif
 
 | Metric | Classical Computing (ARM Cortex-A76) | Quantum Computing (Superconducting QPU) |
 | :--- | :--- | :--- |
-| **Information Unit** | Bit: $b \in \{0, 1\}$ | Qubit: $\vert\psi\rangle = \alpha\vert 0\rangle + \beta\vert 1\rangle \quad (\vert\alpha\vert^2 + \vert\beta\vert^2 = 1)$ |
+| **Information Unit** | Bit: $`b \in \{0, 1\}`$ | Qubit: $\vert\psi\rangle = \alpha\vert 0\rangle + \beta\vert 1\rangle \quad (\vert\alpha\vert^2 + \vert\beta\vert^2 = 1)$ |
 | **Physical Substrate** | Silicon CMOS Transistor (MOSFET Gate Saturation) | Josephson Junction / Superconducting Transmon LC Circuit |
 | **State Space Dimension** | $N$ bits store 1 state of $2^N$ possibilities simultaneously | $N$ qubits store superposition of all $2^N$ states simultaneously |
 | **Logic Operations** | Irreversible Boolean Logic (AND, OR, NOT, NAND) | Reversible Unitary Transformations ($U^\dagger U = I$) |
@@ -408,6 +408,12 @@ If you cite or reference this research project or associated code in academic pu
 <div align="center">
   <img src="TdR_assets/readme_assets/divider.svg" alt="Divider" width="100%" />
 </div>
+
+## Visual Presentation
+https://portfolio.raulsalas.com/tdr-presentacio/
+
+## Grade
+100/100 (:
 
 ## License
 
